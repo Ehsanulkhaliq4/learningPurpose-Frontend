@@ -1,42 +1,56 @@
-<mat-card>
-    <h1 class="upadd">Add New Book</h1>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-10 offset-md-1">
-                <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
-                    <mat-form-field class="full-width" appearance="outline">
-                      <mat-label>Title</mat-label>
-                      <input matInput formControlName="title" required>
-                      <mat-error *ngIf="bookForm.get('title')?.invalid">Title is required</mat-error>
-                    </mat-form-field>
-                    <mat-form-field class="full-width" appearance="outline">
-                      <mat-label>Description</mat-label>
-                      <input matInput formControlName="description" required>
-                      <mat-error *ngIf="bookForm.get('description')?.invalid">Description is required</mat-error>
-                    </mat-form-field>
-                    <mat-form-field class="full-width" appearance="outline">
-                      <mat-label>Author Name</mat-label>
-                      <input matInput formControlName="author" required>
-                      <mat-error *ngIf="bookForm.get('author')?.invalid">Author Name is required</mat-error>
-                    </mat-form-field>
-              
-                    <div class="full-width file-input-wrapper">
-                      <label>Book Picture</label>
-                      <input type="file" (change)="onFileChange($event, 'picture')" accept="image/*" required>
-                      <mat-error *ngIf="pictureFileError">Picture is required and should be an image file</mat-error>
-                    </div>
-            
-                    
-              
-                    <div class="full-width file-input-wrapper">
-                      <label>Book (In PDF format)</label>
-                      <input type="file" (change)="onFileChange($event, 'pdf')" required>
-                      <mat-error *ngIf="pdfFileError">PDF is required and should be a PDF file</mat-error>
-                    </div>
-              
-                    <button mat-raised-button color="primary" type="submit" style="margin-bottom: 20px;" [disabled]="bookForm.invalid">Add Book</button>
-                  </form>
-            </div>
-        </div>
+<div class="page-wrap form-page">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Library</span>
+      <h1>Add a book</h1>
+      <p class="page-subtitle">Upload a cover image and a PDF for learners to download.</p>
     </div>
-</mat-card>
+    <a class="btn btn-outline" routerLink="/admin/view-books"><mat-icon>arrow_back</mat-icon> Book store</a>
+  </div>
+
+  <div class="panel form-panel">
+    <h2 class="form-section-title"><mat-icon>menu_book</mat-icon> Book details</h2>
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" required placeholder="Book title">
+          <mat-icon matPrefix>title</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Author</mat-label>
+          <input matInput formControlName="author" required placeholder="Author name">
+          <mat-icon matPrefix>person_outline</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" required rows="4" placeholder="A short summary of this book"></textarea>
+      </mat-form-field>
+
+      <h2 class="form-section-title section-spaced"><mat-icon>attach_file</mat-icon> Files</h2>
+      <div class="file-grid">
+        <label class="file-drop" [class.error]="pictureFileError">
+          <mat-icon>image</mat-icon>
+          <strong>Cover image</strong>
+          <span>{{ pictureFile?.name || 'Click to choose an image (JPG, PNG)' }}</span>
+          <input type="file" (change)="onFileChange($event, 'picture')" accept="image/*">
+        </label>
+        <label class="file-drop" [class.error]="pdfFileError">
+          <mat-icon>picture_as_pdf</mat-icon>
+          <strong>Book PDF</strong>
+          <span>{{ pdfFile?.name || 'Click to choose a PDF file' }}</span>
+          <input type="file" (change)="onFileChange($event, 'pdf')" accept="application/pdf">
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary btn-lg" type="submit" [disabled]="submitting || bookForm.invalid">
+          <mat-icon>upload_file</mat-icon> {{ submitting ? 'Uploading…' : 'Add book' }}
+        </button>
+        <a class="btn btn-ghost" routerLink="/admin/view-books">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

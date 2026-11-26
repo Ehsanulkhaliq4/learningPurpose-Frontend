@@ -1,41 +1,23 @@
-<mat-card id="sidebar">
-    <mat-action-list>
-        <div mat-subheader>Menu</div>
-        <button routerLink="/admin" mat-list-item>
-            <mat-icon aria-hidden="false" matListItemIcon>home</mat-icon> Home
-        </button>       
-        <button mat-list-item routerLink="/admin/profile">
-        <mat-icon matListItemIcon aria-hidden="false">account_circle</mat-icon> Profile
-        </button>
-        <button mat-list-item routerLink="/admin/categories">
-        <mat-icon matListItemIcon aria-hidden="false">list</mat-icon> Categories
-        </button>
-        <button mat-list-item routerLink="/admin/add-category">
-        <mat-icon matListItemIcon aria-hidden="false">add_circle_outline</mat-icon> Add Category
-        </button>
-        <button mat-list-item routerLink="/admin/quizzes">
-        <mat-icon matListItemIcon aria-hidden="false">quiz</mat-icon> Quizzes
-        </button>
-        <button mat-list-item routerLink="/admin/add-quiz">
-        <mat-icon matListItemIcon aria-hidden="false">add</mat-icon> Add Quizz
-        </button>
-        <button mat-list-item routerLink="/admin/create-post">
-        <mat-icon matListItemIcon aria-hidden="false">post_add</mat-icon> Add Blog
-        </button>
-        <button mat-list-item routerLink="/admin/view-all-blogs">
-        <mat-icon matListItemIcon aria-hidden="false">view_list</mat-icon> View All Blogs
-        </button>
-        <button mat-list-item routerLink="/admin/search-by-name">
-        <mat-icon matListItemIcon aria-hidden="false">search</mat-icon> Search Blogs
-        </button>
-        <button mat-list-item routerLink="/admin/add-book">
-        <mat-icon matListItemIcon aria-hidden="false">add_box</mat-icon> Add Book
-        </button>
-        <button mat-list-item routerLink="/admin/view-books">
-        <mat-icon matListItemIcon aria-hidden="false">book</mat-icon> View Books
-        </button>
-        <button mat-list-item routerLink="/admin/view-books">
-            <mat-icon matListItemIcon aria-hidden="false">book</mat-icon> Assignment
-            </button>
-    </mat-action-list>
-</mat-card>
+<nav class="side-nav" aria-label="Admin navigation">
+  <span class="side-label">Overview</span>
+  <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <mat-icon>space_dashboard</mat-icon> Overview
+  </a>
+  <a routerLink="/admin/profile" routerLinkActive="active"><mat-icon>person_outline</mat-icon> My profile</a>
+
+  <span class="side-label">Exams</span>
+  <a routerLink="/admin/categories" routerLinkActive="active"><mat-icon>category</mat-icon> Categories</a>
+  <a routerLink="/admin/add-category" routerLinkActive="active"><mat-icon>add_circle_outline</mat-icon> Add category</a>
+  <a routerLink="/admin/quizzes" routerLinkActive="active"><mat-icon>quiz</mat-icon> Quizzes</a>
+  <a routerLink="/admin/add-quiz" routerLinkActive="active"><mat-icon>add</mat-icon> Add quiz</a>
+
+  <span class="side-label">Content</span>
+  <a routerLink="/admin/view-all-blogs" routerLinkActive="active"><mat-icon>article</mat-icon> All blogs</a>
+  <a routerLink="/admin/create-post" routerLinkActive="active"><mat-icon>post_add</mat-icon> Write a blog</a>
+  <a routerLink="/admin/search-by-name" routerLinkActive="active"><mat-icon>search</mat-icon> Search blogs</a>
+  <a routerLink="/admin/view-books" routerLinkActive="active"><mat-icon>menu_book</mat-icon> Book store</a>
+  <a routerLink="/admin/add-book" routerLinkActive="active"><mat-icon>add_box</mat-icon> Add book</a>
+
+  <span class="side-label">People</span>
+  <a routerLink="/admin/view-users" routerLinkActive="active"><mat-icon>groups</mat-icon> Users</a>
+</nav>

@@ -38,22 +38,19 @@ export class BookPopupComponent {
       )
   }
 
-  downloadFile(fileId:number):void{
-    this.service.downloadFile(fileId).subscribe(response=>{
-      const fileNameFromUrl ="LearningPurposeStoreBook";
-      if(fileNameFromUrl){
-        const contentType = response.headers.get("Content-Type")
-        const blob = new Blob([response.body],{ type:contentType});
-        const link = document.createElement("a");
-        link.href = window.URL.createObjectURL(blob);
-        link.download = fileNameFromUrl;
-        link.click();
-        window.URL.revokeObjectURL(link.href);
-        link.remove();
-      }else{
-        console.log("Unable to extract file");
-      }
-    })
+  downloadFile(fileId: number): void {
+    this.service.downloadFile(fileId).subscribe(response => {
+      const header = response.headers.get('Content-Disposition');
+      const suggested = header?.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/)?.[1];
+      const contentType = response.headers.get('Content-Type') ?? 'application/pdf';
+      const blob = new Blob([response.body], { type: contentType });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = suggested?.replace(/['"]/g, '') || `${this.bookData?.title || 'Learning-Purpose-Book'}.pdf`;
+      link.click();
+      window.URL.revokeObjectURL(url);
+    });
   }
 
 }

@@ -38,6 +38,7 @@ import { TeamComponent } from './pages/team/team.component';
 import { ForgotpasswordComponent } from './pages/forgotpassword/forgotpassword.component';
 import { VerifyOtpComponent } from './pages/changePasswordPages/verify-otp/verify-otp.component';
 import { ChangePasswordPageComponent } from './pages/changePasswordPages/change-password-page/change-password-page.component';
+import { LearnerHomeComponent } from './pages/user/learner-home/learner-home.component';
 const routes: Routes = [
   {
     path:'',
@@ -148,6 +149,15 @@ const routes: Routes = [
     component:UserDashboardComponent,
     canActivate:[normalGuard],
     children:[
+      {
+        path:'',
+        pathMatch: 'full',
+        component:LearnerHomeComponent
+      },
+      {
+        path:'home',
+        component:LearnerHomeComponent
+      },
       {
         path:'view-profile',
         component:UserPrfileComponent

@@ -1,72 +1,76 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { PostService } from '../../../services/post.service';
-import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ActivatedRoute } from '@angular/router';
 import { CommentService } from '../../../services/comment.service';
+import { LoginService } from '../../../services/login.service';
+import { PostService } from '../../../services/post.service';
 
 @Component({
   selector: 'app-view-blog',
   templateUrl: './view-blog.component.html',
   styleUrl: './view-blog.component.css'
 })
-export class ViewBlogComponent {
-
-  postId = this.activatedRouter.snapshot.params['id'];
-  postData:any;
-  comments:any;
-  existingImage:string | null = null;
-
+export class ViewBlogComponent implements OnInit {
+  postId = this.route.snapshot.params['id'];
+  postData: any = null;
+  comments: any[] = [];
+  existingImage: string | null = null;
+  loading = true;
   commentForm!: FormGroup;
 
-  constructor(private postService:PostService,
-    private activatedRouter:ActivatedRoute,
-    private snackBar:MatSnackBar,
-    private fb:FormBuilder,
-    private commentService:CommentService
-  ){}
+  constructor(
+    private postService: PostService,
+    private route: ActivatedRoute,
+    private snack: MatSnackBar,
+    private fb: FormBuilder,
+    private commentService: CommentService,
+    private login: LoginService
+  ) {}
 
-  ngOnInit(){
-    this.getPostById()
+  ngOnInit(): void {
     this.commentForm = this.fb.group({
-      postedBy: [null,Validators.required],
-      content:[null,Validators.required]
-    })
+      postedBy: [this.login.getUser()?.username ?? '', Validators.required],
+      content: ['', Validators.required]
+    });
+    this.getPostById();
   }
-  getPostById(){
-    this.postService.getPostById(this.postId).subscribe(
-      (res)=>{
-        this.existingImage = 'data:image/jpeg;base64,'+res.dto.byteImg;
-        this.postData= res;
+
+  getPostById(): void {
+    this.postService.getPostById(this.postId).subscribe({
+      next: (res: any) => {
+        this.existingImage = 'data:image/jpeg;base64,' + res.dto?.byteImg;
+        this.postData = res;
+        this.loading = false;
         this.getCommentsByPost();
       },
-      (err)=>{
-        this.snackBar.open("Something went wrong !!!","Ok");
+      error: () => {
+        this.loading = false;
+        this.snack.open('Could not load this post', 'OK', { duration: 4000 });
       }
-    )
+    });
   }
 
-  publishComment(){
-    const postedBy = this.commentForm.get('postedBy')?.value;
-    const content = this.commentForm.get('content')?.value;
-    this.commentService.createComment(this.postId,postedBy,content).subscribe(
-      (res)=>{
-        this.snackBar.open("Comment Publish Successfully","OK");
+  publishComment(): void {
+    if (this.commentForm.invalid) {
+      this.commentForm.markAllAsTouched();
+      return;
+    }
+    const { postedBy, content } = this.commentForm.value;
+    this.commentService.createComment(this.postId, postedBy, content).subscribe({
+      next: () => {
+        this.commentForm.get('content')?.reset('');
+        this.snack.open('Comment published', 'OK', { duration: 3000 });
         this.getCommentsByPost();
-      },(err)=>{
-        this.snackBar.open("Something went wrong !!!","Ok")
-      }
-    )
+      },
+      error: () => this.snack.open('Could not publish your comment', 'OK', { duration: 4000 })
+    });
   }
 
-  getCommentsByPost(){
-    this.commentService.getAllCommentsByPost(this.postId).subscribe(
-      (res)=>{
-        this.comments = res;
-      },(err)=>{
-        this.snackBar.open("Something went wrong !!!")
-      }
-    )
+  getCommentsByPost(): void {
+    this.commentService.getAllCommentsByPost(this.postId).subscribe({
+      next: (res: any) => this.comments = res as any[],
+      error: () => { /* keep the post visible even if comments fail */ }
+    });
   }
-
 }

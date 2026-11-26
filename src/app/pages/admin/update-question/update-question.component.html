@@ -1,81 +1,63 @@
-<div class="bootstrap-wrapper">
-    <div class="row mt20">
-        <div class="col-md-12">
-            <h1><span style="font-weight: bold; color: gray;">Updating Question</span></h1>
-            <mat-card>
-                <mat-card-header>
-                    <mat-card-subtitle>
-                        Enter the details of the new question
-                    </mat-card-subtitle>
-                </mat-card-header>
-                <mat-card-content>
-                    <form *ngIf="question" (ngSubmit)="updatedQuestion()" >
-                        <!-- content-field -->
-                        <mat-form-field class="w100">
-                            <mat-label>Write Question Content</mat-label>
-                            <textarea required [(ngModel)]="question.content" rows="5" name="content" matInput placeholder="Enter Here"></textarea>
-                        </mat-form-field>
-                        <!-- Options field -->
-                        <div class="row">
-                            <div class="col-md-6">
-                                <!-- option1 -->
-                                <mat-form-field class="w100">
-                                    <mat-label>Enter Option1</mat-label>
-                                    <input required
-                                    [(ngModel)]="question.option1"
-                                    name="option1"
-                                    type="text" matInput />
-                                </mat-form-field>
-                            </div>
-                            <div class="col-md-6">
-                                <!-- option2 -->
-                                <mat-form-field class="w100">
-                                    <mat-label>Enter Option2</mat-label>
-                                    <input required
-                                    [(ngModel)]="question.option2"
-                                    name="option2" 
-                                    type="text" matInput />
-                                </mat-form-field>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <!-- option3 -->
-                                <mat-form-field class="w100">
-                                    <mat-label>Enter Option3</mat-label>
-                                    <input required
-                                    [(ngModel)]="question.option3"
-                                    name="option3"
-                                    type="text" matInput />
-                                </mat-form-field>
-                            </div>
-                            <div class="col-md-6">
-                                <!-- option4 -->
-                                <mat-form-field class="w100">
-                                    <mat-label>Enter Option4</mat-label>
-                                    <input 
-                                    [(ngModel)]="question.option4"
-                                    name="option4"
-                                    type="text" matInput />
-                                </mat-form-field>
-                            </div>
-                        </div>
-                         <!-- answer -->
-                         <mat-form-field class="w100">
-                            <mat-label>Select Answer</mat-label>
-                            <mat-select required name="answer" [(ngModel)]="question.answer">
-                                <mat-option *ngIf="question.option1" [value]="question.option1">{{ question.option1 }}</mat-option>
-                                <mat-option *ngIf="question.option2" [value]="question.option2">{{ question.option2 }}</mat-option>
-                                <mat-option *ngIf="question.option3" [value]="question.option3">{{ question.option3 }}</mat-option>
-                                <mat-option *ngIf="question.option4" [value]="question.option4">{{ question.option4 }}</mat-option>
-                            </mat-select>
-                        </mat-form-field>
-                        <div class="container text-center">
-                            <button mat-button mat-raised-button color="primary" type="submit">Update</button>
-                        </div>
-                    </form>
-                </mat-card-content>
-            </mat-card>
-        </div>
+<div class="page-wrap form-page question-form-page">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Exam portal</span>
+      <h1>Edit question</h1>
+      <p class="page-subtitle">Make your changes and save when you're ready.</p>
     </div>
+    <a class="btn btn-outline" routerLink="/admin/quizzes"><mat-icon>arrow_back</mat-icon> Quizzes</a>
+  </div>
+
+  <div class="panel form-panel" *ngIf="!loading; else questionLoading">
+    <h2 class="form-section-title"><mat-icon>help_outline</mat-icon> Question</h2>
+    <form (ngSubmit)="updatedQuestion()">
+      <div class="editor-wrapper">
+        <ckeditor [editor]="Editor" name="content" [(ngModel)]="question.content"></ckeditor>
+      </div>
+
+      <h2 class="form-section-title section-spaced"><mat-icon>list_alt</mat-icon> Answer options</h2>
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Option A</mat-label>
+          <input matInput required name="option1" [(ngModel)]="question.option1">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Option B</mat-label>
+          <input matInput required name="option2" [(ngModel)]="question.option2">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Option C</mat-label>
+          <input matInput required name="option3" [(ngModel)]="question.option3">
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Option D</mat-label>
+          <input matInput name="option4" [(ngModel)]="question.option4">
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correct answer</mat-label>
+        <mat-select required name="answer" [(ngModel)]="question.answer">
+          <mat-option *ngIf="question.option1" [value]="question.option1">{{ question.option1 }}</mat-option>
+          <mat-option *ngIf="question.option2" [value]="question.option2">{{ question.option2 }}</mat-option>
+          <mat-option *ngIf="question.option3" [value]="question.option3">{{ question.option3 }}</mat-option>
+          <mat-option *ngIf="question.option4" [value]="question.option4">{{ question.option4 }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button class="btn btn-primary btn-lg" type="submit" [disabled]="submitting">
+          <mat-icon>save</mat-icon> {{ submitting ? 'Saving…' : 'Save changes' }}
+        </button>
+        <a class="btn btn-ghost" routerLink="/admin/quizzes">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <ng-template #questionLoading>
+    <div class="surface empty-state">
+      <mat-icon>hourglass_top</mat-icon>
+      <h3>Loading question…</h3>
+    </div>
+  </ng-template>
 </div>

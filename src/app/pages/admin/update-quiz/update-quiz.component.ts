@@ -20,7 +20,6 @@ export class UpdateQuizComponent implements OnInit {
     this._quiz.getQuiz(this.qId).subscribe(
       (data:any)=>{
         this.quiz = data;
-        console.log(this.quiz)
       },
       (error)=>{
         Swal.fire('Error !!!','Error in loading data from server','error');
@@ -31,7 +30,7 @@ export class UpdateQuizComponent implements OnInit {
         this.categories = data;
       },
       (error)=>{
-        alert('Error in Loading Categories')
+        Swal.fire('Error', 'Could not load categories', 'error');
       }
     );
   }
@@ -42,7 +41,6 @@ export class UpdateQuizComponent implements OnInit {
       });
     },(error)=>{
       Swal.fire('Error !!!','Error In Updating Quiz','error');
-      console.log(error)
     });
   }
 }

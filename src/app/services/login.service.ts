@@ -1,7 +1,6 @@
-import { Inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
-import { DOCUMENT } from '@angular/common';
 import baseUrl from './helper';
 
 @Injectable({
@@ -11,57 +10,55 @@ export class LoginService {
 
   public loginStatusSubject = new Subject<boolean>();
 
+  constructor(private http: HttpClient) {}
 
-  constructor( private http: HttpClient) { }
-  //get current user
-  public getCurrentUser(){
+  public getCurrentUser() {
     return this.http.get(`${baseUrl}/current-user`);
   }
-  //generate Token
-  public generateToken(loginData:any){
-    return this.http.post(`${baseUrl}/generate-token`,loginData);
+
+  public generateToken(loginData: any) {
+    return this.http.post(`${baseUrl}/generate-token`, loginData);
   }
-  //Login user : set token in local storage
-  public loginUser(token : any){
-    localStorage.setItem('token' , token);
+
+  public loginUser(token: string): boolean {
+    localStorage.setItem('token', token);
     return true;
   }
-  //islogin : user is login or not
-  public isloggedIn(){
-    let tokenStr = localStorage.getItem('token');
-    if (tokenStr == undefined || tokenStr == '' || tokenStr == null) {
-      return false;
-    } else{
-      return true;
-    }
+
+  public isloggedIn(): boolean {
+    const token = localStorage.getItem('token');
+    return token !== null && token !== '' && token !== 'undefined';
   }
-  //logout : remove token from local storage
-  public logout(){
+
+  public logout(): boolean {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    sessionStorage.removeItem('lp.resetEmail');
+    sessionStorage.removeItem('lp.resetToken');
     return true;
   }
-  //get token
-  public getToken() {
-    return localStorage.getItem('token')
+
+  public getToken(): string | null {
+    return localStorage.getItem('token');
   }
-  //set userDetail
-  public setUser(user : any){
-    localStorage.setItem('user' , JSON.stringify(user))
+
+  public setUser(user: any): void {
+    localStorage.setItem('user', JSON.stringify(user));
   }
-  //get User
-  public getUser(){
-    let userStr = localStorage.getItem('user');
-    if(userStr != null){
-      return JSON.parse(userStr);
-    }else{
-      this.logout;
-      return null;
+
+  public getUser(): any | null {
+    const userStr = localStorage.getItem('user');
+    if (userStr) {
+      try {
+        return JSON.parse(userStr);
+      } catch {
+        this.logout();
+      }
     }
+    return null;
   }
-  // //get user role
-  public getUserRole(){
-    let user=this.getUser();
-    return user.authorities[0].authority;
+
+  public getUserRole(): string | null {
+    return this.getUser()?.authorities?.[0]?.authority ?? null;
   }
 }

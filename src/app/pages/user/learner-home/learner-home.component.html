@@ -1,0 +1,117 @@
+<div class="page-wrap learner-home">
+  <section class="welcome-card fade-up">
+    <div class="welcome-copy">
+      <span class="eyebrow">Your learner space</span>
+      <h1>Good to see you, {{ firstName }}.</h1>
+      <p>Keep your momentum going — there's a quiz, a book or a story waiting for you.</p>
+      <div class="welcome-actions">
+        <a class="btn btn-primary btn-lg" routerLink="/user-dashboard/0">
+          <mat-icon>quiz</mat-icon> Start practising
+        </a>
+        <a class="btn btn-outline btn-lg" routerLink="/user-dashboard/view-all-blogs">
+          <mat-icon>article</mat-icon> Explore blogs
+        </a>
+      </div>
+    </div>
+
+    <div class="welcome-profile">
+      <div class="welcome-avatar">
+        <img *ngIf="!avatarError" [src]="avatarUrl" alt="Your profile photo" (error)="avatarError = true">
+        <span *ngIf="avatarError">{{ initials }}</span>
+      </div>
+      <span class="badge badge-primary"><span class="dot"></span> {{ user?.authorities?.[0]?.authority || 'NORMAL' }}</span>
+      <strong>&#64;{{ user?.username }}</strong>
+      <small>Learning Purpose member</small>
+    </div>
+    <span class="welcome-orb" aria-hidden="true"></span>
+  </section>
+
+  <div class="quick-grid">
+    <a class="quick-card fade-up" *ngFor="let action of quickActions; let i = index"
+       [class.delay-1]="i === 1" [class.delay-2]="i === 2" [class.delay-3]="i === 3"
+       [routerLink]="action.route">
+      <span [ngClass]="'quick-icon ' + action.tone"><mat-icon>{{ action.icon }}</mat-icon></span>
+      <span><strong>{{ action.label }}</strong><small>{{ action.hint }}</small></span>
+      <mat-icon class="quick-arrow">arrow_forward</mat-icon>
+    </a>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card fade-up">
+      <span class="stat-icon"><mat-icon>quiz</mat-icon></span>
+      <div><strong class="stat-value">{{ stats?.mine?.['availableQuizzes'] ?? quizzes.length ?? 0 }}</strong>
+        <span class="stat-label">Quizzes available</span></div>
+    </div>
+    <div class="stat-card fade-up delay-1">
+      <span class="stat-icon accent"><mat-icon>edit_note</mat-icon></span>
+      <div><strong class="stat-value">{{ stats?.mine?.['myBlogs'] ?? 0 }}</strong>
+        <span class="stat-label">Posts you've written</span></div>
+    </div>
+    <div class="stat-card fade-up delay-2">
+      <span class="stat-icon success"><mat-icon>forum</mat-icon></span>
+      <div><strong class="stat-value">{{ stats?.mine?.['myComments'] ?? 0 }}</strong>
+        <span class="stat-label">Comments shared</span></div>
+    </div>
+    <div class="stat-card fade-up delay-3">
+      <span class="stat-icon warning"><mat-icon>menu_book</mat-icon></span>
+      <div><strong class="stat-value">{{ stats?.mine?.['books'] ?? 0 }}</strong>
+        <span class="stat-label">Books to explore</span></div>
+    </div>
+  </div>
+
+  <div class="section-bar">
+    <div>
+      <span class="eyebrow">Choose your track</span>
+      <h2>Browse categories</h2>
+    </div>
+    <a class="btn btn-ghost" routerLink="/user-dashboard/0">View all quizzes <mat-icon>arrow_forward</mat-icon></a>
+  </div>
+
+  <div class="category-grid" *ngIf="categories.length; else emptyCategories">
+    <a class="category-card fade-up" *ngFor="let category of categories.slice(0, 4)"
+       [routerLink]="['/user-dashboard', category.cid]">
+      <span class="category-icon"><mat-icon>category</mat-icon></span>
+      <strong>{{ category.title }}</strong>
+      <small>{{ category.description || 'Start practising' }}</small>
+      <mat-icon class="category-arrow">arrow_forward</mat-icon>
+    </a>
+  </div>
+
+  <ng-template #emptyCategories>
+    <div class="surface empty-state"><mat-icon>category</mat-icon><h3>No categories yet</h3></div>
+  </ng-template>
+
+  <div class="section-bar">
+    <div>
+      <span class="eyebrow">Popular right now</span>
+      <h2>Jump into a quiz</h2>
+    </div>
+  </div>
+
+  <div class="content-grid" *ngIf="quizzes.length; else emptyQuizzes">
+    <article class="item-card fade-up" *ngFor="let quiz of quizzes.slice(0, 3)">
+      <div class="item-card-body">
+        <span class="badge badge-primary">{{ quiz.category?.title || 'General' }}</span>
+        <h3 style="margin-top:12px">{{ quiz.title }}</h3>
+        <p class="truncate">{{ quiz.description }}</p>
+        <div class="tag-row">
+          <span class="badge"><mat-icon>help_outline</mat-icon> {{ quiz.numberOfQuestions }} questions</span>
+          <span class="badge"><mat-icon>score</mat-icon> {{ quiz.maxMarks }} marks</span>
+        </div>
+      </div>
+      <div class="item-card-actions">
+        <a class="btn btn-primary btn-sm" [routerLink]="['/user-dashboard/instructions', quiz.qId]">
+          Start quiz <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #emptyQuizzes>
+    <div class="surface empty-state">
+      <mat-icon>hourglass_top</mat-icon>
+      <h3>{{ loading ? 'Loading quizzes…' : 'No active quizzes yet' }}</h3>
+      <p>Check back soon — new tests are added regularly.</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,36 +1,60 @@
-<div class="container">
-    <mat-card>
-        <mat-card-title>LOGIN</mat-card-title>
-        <mat-card-content>
-            <form (ngSubmit)="formSubmit()">
-                <!-- Email -->
-                <mat-form-field appearance="outline">
-                    <mat-label>Username</mat-label>
-                    <input
-                     [(ngModel)]="loginData.username"
-                     name="username"
-                     required
-                     matInput 
-                     placeholder="Enter Here">
-                  <mat-hint style="color: blue;">Please enter a valid user name</mat-hint>
-                </mat-form-field>
-                 <!-- Password -->
-                 <mat-form-field appearance="outline">
-                    <mat-label>Password</mat-label>
-                        <input 
-                        [(ngModel)]="loginData.password"
-                        name="password"
-                        required
-                        type="password" 
-                        matInput
-                        placeholder="Enter Here">
-                </mat-form-field>
-                <!-- Signup Button -->
-                <button mat-raised-button color="primary" type="submit">Login</button>
-            </form>
-        </mat-card-content>
-        <mat-card-actions>
-            <button mat-button color="accent" routerLink="/forgot-password">Forgot Password</button>
-        </mat-card-actions>
-    </mat-card>
+<div class="auth-shell">
+  <aside class="auth-aside">
+    <span class="eyebrow" style="color:#a5f3fc">Welcome back</span>
+    <h2>Good to see you again.<br>Let's keep going.</h2>
+    <p>Pick up where you left off — your quizzes, books and community are all waiting.</p>
+    <ul class="auth-aside-points">
+      <li><mat-icon>bolt</mat-icon> Practice that fits your schedule</li>
+      <li><mat-icon>auto_stories</mat-icon> A library built for curious minds</li>
+      <li><mat-icon>forum</mat-icon> Ideas worth sharing and discussing</li>
+    </ul>
+    <div class="auth-quote">
+      <span>“Small steps every day add up to something remarkable.”</span>
+      <strong>— The Learning Purpose team</strong>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <span class="eyebrow">Member access</span>
+      <h1>Log in</h1>
+      <p>Enter your details to continue to your dashboard.</p>
+
+      <form (ngSubmit)="formSubmit()" autocomplete="on">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput [(ngModel)]="loginData.username" name="username" autocomplete="username" required placeholder="Your username">
+          <mat-icon matPrefix>person_outline</mat-icon>
+        </mat-form-field>
+
+        <div class="password-field">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input matInput [(ngModel)]="loginData.password" name="password"
+                   [type]="showPassword ? 'text' : 'password'"
+                   autocomplete="current-password" required placeholder="Your password">
+            <mat-icon matPrefix>lock_outline</mat-icon>
+          </mat-form-field>
+          <button class="password-toggle" type="button" (click)="showPassword = !showPassword"
+                  [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+            <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </div>
+
+        <div class="row-between" style="margin: 2px 0 6px">
+          <a routerLink="/forgot-password" style="font-size:13px">Forgot password?</a>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Signing in…' : 'Log in' }}
+          <mat-icon *ngIf="!submitting">arrow_forward</mat-icon>
+        </button>
+      </form>
+
+      <div class="auth-divider">NEW HERE?</div>
+      <div class="auth-bottom">
+        Don't have an account? <a routerLink="/signup">Create one free</a>
+      </div>
+    </div>
+  </main>
 </div>

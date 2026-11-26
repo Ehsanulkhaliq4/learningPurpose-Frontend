@@ -1,40 +1,44 @@
-<div class="search-form">
-    <mat-form-field appearance="outline" class="search-input">
-        <mat-label>Enter Keyword to search</mat-label>
-        <input matInput [(ngModel)]="name">
-        <button mat-button matSuffix color="primary" (click)="searchByName()"><mat-icon>search</mat-icon></button>
+<div class="page-wrap">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Community</span>
+      <h1>Search blogs</h1>
+      <p class="page-subtitle">Find a story by keyword or title.</p>
+    </div>
+    <a class="btn btn-outline" routerLink="/user-dashboard/view-all-blogs"><mat-icon>arrow_back</mat-icon> All blogs</a>
+  </div>
+
+  <form class="panel search-panel" (ngSubmit)="searchByName()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Search keyword</mat-label>
+      <input matInput [(ngModel)]="name" name="keyword" placeholder="Try a title, author or topic">
+      <mat-icon matPrefix>search</mat-icon>
     </mat-form-field>
-</div>
-<div class="empty" *ngIf="result.length == 0">
-    <mat-icon class="icon">no_sim</mat-icon>
-    <br>
-    <span>Nothing to see here</span>
-</div>
-<div class="card-container" *ngFor="let item of result">
+    <button class="btn btn-primary" type="submit" [disabled]="loading">
+      <mat-icon>search</mat-icon> {{ loading ? 'Searching…' : 'Search' }}
+    </button>
+  </form>
 
-    <mat-card>
-        <mat-card-header>
-            <div mat-card-avatar class="example-header-image"></div>
-                <mat-card-title>{{item.name}}</mat-card-title>
-                <mat-card-subtitle>Posted by : {{ item.postedBy }} | Posted On : {{ item.date | date:'medium'}}</mat-card-subtitle>
-        </mat-card-header>
+  <div class="content-grid" *ngIf="results.length; else searchState">
+    <article class="item-card fade-up" *ngFor="let post of results">
+      <img class="item-card-image" [src]="post.processedImg" alt="Blog cover">
+      <div class="item-card-body">
+        <h3>{{ post.name }}</h3>
+        <div class="meta">by {{ post.postedBy }} · {{ post.date | date:'mediumDate' }}</div>
+        <p class="truncate">{{ post.content?.length > 220 ? (post.content | slice:0:220) + '…' : post.content }}</p>
+      </div>
+      <div class="item-card-actions">
+        <span class="badge"><mat-icon>remove_red_eye</mat-icon> {{ post.viewContent }}</span>
+        <a class="btn btn-primary btn-sm" [routerLink]="['/user-dashboard/view-blog', post.id]">Read post</a>
+      </div>
+    </article>
+  </div>
 
-        <mat-grid-list cols="5">
-            <mat-grid-tile [colspan]="2" [rowspan]="1">
-                <img mat-card-image [src]="item.processedImg" class="post-img" alt="Card Image"/>
-            </mat-grid-tile>
-            <mat-grid-tile [colspan]="3" [rowspan]="1">
-                <mat-card-content>
-                    {{item.content.lenth > 600 ? item.content.substr(0,600) + '...' : item.content}}
-                </mat-card-content>
-            </mat-grid-tile>
-        </mat-grid-list>
-        <hr>
-        <mat-card-actions>
-            <button mat-raised-button color="accent" style="margin-left: 5px;">{{item.viewContent}}
-            <mat-icon>remove_red_eye</mat-icon>
-            </button>
-            <button mat-raised-button color="primary" style="margin-left: 5px;" routerLink="/view-post/{{item.id}}">view Post</button>
-        </mat-card-actions>
-    </mat-card>
+  <ng-template #searchState>
+    <div class="surface empty-state">
+      <mat-icon>{{ loading ? 'hourglass_top' : 'search_off' }}</mat-icon>
+      <h3>{{ loading ? 'Searching…' : searched ? 'No posts found' : 'What are you looking for?' }}</h3>
+      <p>{{ searched ? 'Try a different keyword.' : 'Type a keyword above and hit search.' }}</p>
+    </div>
+  </ng-template>
 </div>

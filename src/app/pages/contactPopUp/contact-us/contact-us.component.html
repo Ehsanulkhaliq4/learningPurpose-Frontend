@@ -1,18 +1,29 @@
-<h2 mat-dialog-title>Contact Us</h2>
-<mat-dialog-content class="mat-typography">
-    <div class="container">
-        <img src="../../../../assets/contact.png" alt="Server Error !!!">
+<div class="contact-dialog">
+  <div class="contact-art">
+    <img src="assets/contact.png" alt="Contact illustration" (error)="onImageError($event)">
+    <div class="art-fallback"><mat-icon>support_agent</mat-icon></div>
+    <span class="art-orbit" aria-hidden="true"></span>
+  </div>
+
+  <div class="contact-content">
+    <span class="eyebrow">We're here to help</span>
+    <h2 mat-dialog-title>Contact us</h2>
+    <p>Questions, feedback or ideas? Reach out — we'd love to hear from you.</p>
+
+    <div class="contact-list">
+      <a class="contact-item" href="mailto:virtualsociety274&#64;gmail.com">
+        <span class="contact-icon"><mat-icon>mail_outline</mat-icon></span>
+        <span><small>Email us</small><strong>virtualsociety274&#64;gmail.com</strong></span>
+        <mat-icon class="contact-arrow">arrow_forward</mat-icon>
+      </a>
+      <div class="contact-item">
+        <span class="contact-icon"><mat-icon>location_on</mat-icon></span>
+        <span><small>Visit us</small><strong>University of Okara</strong></span>
+      </div>
     </div>
-    <div>
-    <span style="color: black; font-weight: bold;">Query Mail At : 
-      <a  href="mailto:virtualsociety274@gmail.com" style="text-decoration: none; border: none; color: blue; font-weight: 400;">virtualsociety274</a></span>
-    </div>
-    <div>
-    <span style="color: black; font-weight: bold;">Address : 
-      <a style="text-decoration: none; border: none; color: blue; font-weight: 400;">University Of Okara</a></span>
-    </div>
-   
-  </mat-dialog-content>
+  </div>
+
   <mat-dialog-actions align="end">
-    <button mat-button color="primary" mat-dialog-close>Close</button>
+    <button class="btn btn-primary" mat-dialog-close>Close</button>
   </mat-dialog-actions>
+</div>

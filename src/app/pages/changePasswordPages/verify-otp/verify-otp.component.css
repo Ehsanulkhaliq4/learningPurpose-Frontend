@@ -1,43 +1,37 @@
-.container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 90vh;
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 26px;
 }
-mat-card{
-    max-width: 400px;
-    width: 100%;
-    padding: 20px;
-    @media screen and (max-width : 500px) {
-        max-width: 90%;
-    }
+.back-link .mat-icon { font-size: 17px; width: 17px; height: 17px; }
+
+.auth-illustration {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: #0891b2;
+  margin-bottom: 20px;
 }
-mat-card-title{
-    text-align: center;
-    font-size: 24px;
-    margin-bottom: 20px;
+.auth-illustration .mat-icon { font-size: 27px; width: 27px; height: 27px; }
+.email { color: var(--ink); }
+
+.dev-code-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  background: #fffbeb;
 }
-form{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-mat-form-field{
-    width: 100%;
-    margin-bottom: 20px;
-}
-button{
-    width: 100%;
-}
-@media screen and (max-width:500px){
-    mat-card-title{
-        font-size: 20px;
-    }
-    mat-form-field{
-        margin-bottom: 10px;
-    }
-    
-}
-.error-snackbar{
-    background-color: #f44336 !important;
-}
+.dev-code-notice .mat-icon { font-size: 20px; width: 20px; height: 20px; color: #b45309; flex: 0 0 auto; }
+.dev-code-notice strong { display: block; font-size: 12px; color: #92400e; }
+.dev-code-notice span { display: block; font-size: 12px; color: #a16207; margin-top: 3px; }
+.dev-code-notice b { font-size: 15px; letter-spacing: 3px; color: #78350f; }

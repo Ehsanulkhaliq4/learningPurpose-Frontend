@@ -1,42 +1,40 @@
-<mat-card *ngIf="user">
-    <h1 class="upadd">Your Profile Details</h1>
-    <mat-card-content>
-        <div class="bootstrap-wrapper">
-            <div class="container">
-                <div class="row">
-                    <div class="container text-center">
-                        <img src="/assets/boy.png"
-                        class="profile-image"
-                        alt="Image Not Found">
-                        <h1 class="mt10">{{user.firstName}} {{user.lastName}}</h1>
-                    </div>
-                    <div class="col-md-10 offset-md-1">
-                        <!-- Table details -->
-                        <table class="table text-center">
-                            <tr *ngIf="user.username">
-                                <td>Username</td>
-                                <td>{{user.username}}</td>
-                            </tr>
-                            <tr *ngIf="user.id">
-                                <td>Userid</td>
-                                <td>EXAM{{user.id}}</td>
-                            </tr>
-                            <tr *ngIf="user.phone">
-                                <td>Phone</td>
-                                <td>{{user.phone}}</td>
-                            </tr>
-                            <tr>
-                                <td>Role</td>
-                                <td>{{user.authorities[0].authority}}</td>
-                            </tr>
-                            <tr>
-                                <td>Status</td>
-                                <td>{{user.enabled?"ACTIVE":"NOT_ACTIVE"}}</td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-            </div>
+<div class="profile-page">
+  <div class="profile-cover"><span class="cover-orb"></span></div>
+
+  <div class="profile-card" *ngIf="user && !loading; else profileLoading">
+    <div class="profile-head">
+      <div class="profile-photo-wrap">
+        <img *ngIf="!photoError" class="profile-photo" [src]="photoUrl" alt="Profile photo" (error)="photoError = true">
+        <span *ngIf="photoError" class="profile-photo photo-fallback">{{ initials }}</span>
+        <label class="photo-edit" [class.busy]="uploadingPhoto" title="Change profile photo">
+          <mat-icon>{{ uploadingPhoto ? 'hourglass_top' : 'photo_camera' }}</mat-icon>
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" (change)="onPhotoSelected($event)">
+        </label>
+      </div>
+      <div>
+        <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+        <p class="handle">&#64;{{ user.username }}</p>
+        <div class="profile-badges">
+          <span class="badge badge-primary"><span class="dot"></span> {{ user.authorities?.[0]?.authority }}</span>
+          <span class="badge" [class.badge-success]="user.enabled" [class.badge-danger]="!user.enabled">
+            {{ user.enabled ? 'Active' : 'Inactive' }}
+          </span>
         </div>
-    </mat-card-content>
-</mat-card>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail"><span class="detail-icon"><mat-icon>badge</mat-icon></span><div><small>User ID</small><strong>EXAM{{ user.id }}</strong></div></div>
+      <div class="detail"><span class="detail-icon"><mat-icon>mail_outline</mat-icon></span><div><small>Email</small><strong>{{ user.email }}</strong></div></div>
+      <div class="detail"><span class="detail-icon"><mat-icon>phone_iphone</mat-icon></span><div><small>Phone</small><strong>{{ user.phone || '—' }}</strong></div></div>
+      <div class="detail"><span class="detail-icon"><mat-icon>calendar_today</mat-icon></span><div><small>Member since</small><strong>Learning Purpose</strong></div></div>
+    </div>
+  </div>
+
+  <ng-template #profileLoading>
+    <div class="panel profile-card loading-card">
+      <mat-icon>hourglass_top</mat-icon>
+      <p>{{ loading ? 'Loading your profile…' : 'Profile unavailable right now.' }}</p>
+    </div>
+  </ng-template>
+</div>

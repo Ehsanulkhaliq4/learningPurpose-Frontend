@@ -1,22 +1,32 @@
-<div class="bootstrap-wrapper">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-2" class="dev-menu"  >
-               <app-sidebar-user></app-sidebar-user>
-            </div>
-            <div class="mob-menu" style="margin-top: 10px; margin-left: 20px;"><button mat-button [matMenuTriggerFor]="usermenu">
-                <mat-icon>menu</mat-icon>Menu</button>
-                <mat-menu #usermenu="matMenu">
-                <button mat-menu-item routerLink="/user-dashboard/view-profile">Profile</button>
-                <button mat-menu-item routerLink="/user-dashboard/0">All Quizzes</button>
-                <button mat-menu-item routerLink="/user-dashboard/create-post">Create Blog</button> 
-                <button mat-menu-item routerLink="/user-dashboard/view-all-blogs">View All Blogs</button> 
-                <button mat-menu-item routerLink="/user-dashboard/search-blog">Search Blogs</button>
-                <button mat-menu-item routerLink="/user-dashboard/view-books">Book Store</button>
-                </mat-menu></div>
-            <div class="col-md-10">
-                <router-outlet></router-outlet>
-            </div>
-        </div>
+<div class="dash-shell">
+  <aside class="dash-sidebar hide-mobile">
+    <app-sidebar-user></app-sidebar-user>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <button class="icon-btn" [matMenuTriggerFor]="learnerMenu" aria-label="Open navigation">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <img *ngIf="!avatarError" class="topbar-avatar" [src]="avatarUrl" alt="" (error)="avatarError = true">
+      <strong>Learner space</strong>
+      <span class="spacer"></span>
+      <span class="badge badge-primary">{{ userName }}</span>
+
+      <mat-menu #learnerMenu="matMenu">
+        <button mat-menu-item routerLink="/user-dashboard">
+          <mat-icon>space_dashboard</mat-icon> Home
+        </button>
+        <button mat-menu-item routerLink="/user-dashboard/0"><mat-icon>quiz</mat-icon> All quizzes</button>
+        <button mat-menu-item routerLink="/user-dashboard/view-all-blogs"><mat-icon>article</mat-icon> Blogs</button>
+        <button mat-menu-item routerLink="/user-dashboard/create-post"><mat-icon>post_add</mat-icon> Write a blog</button>
+        <button mat-menu-item routerLink="/user-dashboard/view-books"><mat-icon>menu_book</mat-icon> Book store</button>
+        <button mat-menu-item routerLink="/user-dashboard/view-profile"><mat-icon>person_outline</mat-icon> My profile</button>
+      </mat-menu>
     </div>
+
+    <div class="dash-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
 </div>

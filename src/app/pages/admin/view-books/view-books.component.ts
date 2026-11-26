@@ -12,8 +12,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class ViewBooksComponent {
 
-  books:any=[];
-  bookId:any;
+  books: any[] = [];
+  loading = true;
 
   constructor(private bookService:BookService,
     public dialog: MatDialog,
@@ -32,30 +32,31 @@ export class ViewBooksComponent {
 
 
   getAllBook(){
-    this.bookService.getAllFiles().subscribe((response:any[])=>{
-      response.forEach(element=>{
-        element.processedImage = "data:image/jpeg;base64,"+ element.bookPicture;
-        this.books.push(element);
-      })
-    })
+    this.bookService.getAllFiles().subscribe({
+      next: (response: any[]) => {
+        this.books = response.map(book => ({
+          ...book,
+          processedImage: 'data:image/jpeg;base64,' + book.bookPicture
+        }));
+        this.loading = false;
+      },
+      error: () => { this.loading = false; }
+    });
   }
 
-  downloadFile(fileId:number):void{
-    this.bookService.downloadFile(fileId).subscribe(response=>{
-      const fileNameFromUrl ="LearningPurposeStoreBook";
-      if(fileNameFromUrl){
-        const contentType = response.headers.get("Content-Type")
-        const blob = new Blob([response.body],{ type:contentType});
-        const link = document.createElement("a");
-        link.href = window.URL.createObjectURL(blob);
-        link.download = fileNameFromUrl;
-        link.click();
-        window.URL.revokeObjectURL(link.href);
-        link.remove();
-      }else{
-        console.log("Unable to extract file");
-      }
-    })
+  downloadFile(fileId: number, title = 'Learning-Purpose-Book'): void {
+    this.bookService.downloadFile(fileId).subscribe(response => {
+      const header = response.headers.get('Content-Disposition');
+      const suggested = header?.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/)?.[1];
+      const contentType = response.headers.get('Content-Type') ?? 'application/pdf';
+      const blob = new Blob([response.body], { type: contentType });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = suggested?.replace(/['"]/g, '') || `${title}.pdf`;
+      link.click();
+      window.URL.revokeObjectURL(url);
+    });
   }
 
   deleteBook(bookId){
@@ -70,7 +71,7 @@ export class ViewBooksComponent {
           this._snack.open('Book Deleted !!!','',{
             duration:3000
           });
-          this.books = this.books.filter((q)=>q.quesId != bookId)
+          this.books = this.books.filter((book) => book.id != bookId)
           
         },
         (error)=>{

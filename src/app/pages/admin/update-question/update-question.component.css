@@ -1,3 +1,5 @@
-.w100{
-    width: 100%;
-}
+.question-form-page { max-width: 850px; }
+.section-spaced { margin-top: 28px; }
+.editor-wrapper { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 4px; }
+.editor-wrapper ::ng-deep .ck-editor__editable { min-height: 140px; border: 0 !important; box-shadow: none !important; }
+.editor-wrapper ::ng-deep .ck-toolbar { border: 0 !important; border-bottom: 1px solid var(--line-soft) !important; background: #f8faff !important; }

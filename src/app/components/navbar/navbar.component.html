@@ -1,17 +1,76 @@
-  <div *ngIf="!isloggedIn">
-    <mat-toolbar color="primary" class="navbar">
-      <span class="navbar-brand">Learning Purpose</span>
-      <span class="spacer"></span>
-      <button mat-button routerLink="/" routerLinkActive="active">HOME</button>
-      <button mat-button routerLink="/signup" routerLinkActive="active">REGISTER</button>
-      <button mat-button routerLink="/login" routerLinkActive="active">LOGIN</button>
-    </mat-toolbar>
-    </div>
-  <div *ngIf="isloggedIn">
-    <mat-toolbar color="primary" class="navbar">
-      <span class="navbar-brand">Learning Purpose</span>
-      <span class="spacer"></span>
-      <button mat-button routerLinkActive="active"><mat-icon>account_circle</mat-icon>{{ user.username }}</button>
-      <button mat-button *ngIf="isloggedIn" (click)="logout()" routerLinkActive="active">LOGOUT</button>
-    </mat-toolbar>
-    </div>
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" routerLink="/" aria-label="Learning Purpose home">
+      <span class="brand-mark"><mat-icon>school</mat-icon></span>
+      <span class="brand-text">Learning<span>Purpose</span></span>
+    </a>
+
+    <ng-container *ngIf="!isloggedIn; else memberNav">
+      <div class="nav-links hide-mobile">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a routerLink="/team-member" routerLinkActive="active">Our Team</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm hide-mobile" routerLink="/login">Log in</a>
+        <a class="btn btn-primary btn-sm" routerLink="/signup">Get started <mat-icon>arrow_forward</mat-icon></a>
+      </div>
+    </ng-container>
+
+    <ng-template #memberNav>
+      <div class="nav-links hide-mobile">
+        <a [routerLink]="dashboardUrl" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/user-dashboard/view-all-blogs" routerLinkActive="active" *ngIf="role !== 'ADMIN'">Blogs</a>
+        <a routerLink="/admin/view-all-blogs" routerLinkActive="active" *ngIf="role === 'ADMIN'">Blogs</a>
+        <a [routerLink]="role === 'ADMIN' ? '/admin/view-books' : '/user-dashboard/view-books'" routerLinkActive="active">Book store</a>
+      </div>
+      <div class="nav-actions">
+        <button class="user-chip" [matMenuTriggerFor]="userMenu" aria-label="Account menu">
+          <img *ngIf="!avatarError" class="user-avatar" [src]="avatarUrl" alt="" (error)="avatarError = true">
+          <span *ngIf="avatarError" class="avatar-fallback">{{ initials }}</span>
+          <span class="user-name hide-mobile">{{ user?.firstName || user?.username }}</span>
+          <mat-icon class="hide-mobile">expand_more</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu" xPosition="after">
+          <div class="menu-head" mat-menu-item disabled>
+            <img *ngIf="!avatarError" class="menu-avatar" [src]="avatarUrl" alt="" (error)="avatarError = true">
+            <span *ngIf="avatarError" class="menu-avatar menu-avatar-fallback">{{ initials }}</span>
+            <div>
+              <strong>{{ user?.firstName }} {{ user?.lastName }}</strong>
+              <small>{{ user?.email }}</small>
+            </div>
+          </div>
+          <button mat-menu-item [routerLink]="role === 'ADMIN' ? '/admin/profile' : '/user-dashboard/view-profile'">
+            <mat-icon>person_outline</mat-icon> My profile
+          </button>
+          <button mat-menu-item [routerLink]="dashboardUrl">
+            <mat-icon>space_dashboard</mat-icon> Dashboard
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon> Log out
+          </button>
+        </mat-menu>
+      </div>
+    </ng-template>
+
+    <button class="mobile-toggle" [matMenuTriggerFor]="mobileMenu" aria-label="Open menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </nav>
+
+  <mat-menu #mobileMenu="matMenu">
+    <ng-container *ngIf="!isloggedIn; else mobileMember">
+      <button mat-menu-item routerLink="/"><mat-icon>home</mat-icon> Home</button>
+      <button mat-menu-item routerLink="/team-member"><mat-icon>groups</mat-icon> Our Team</button>
+      <button mat-menu-item routerLink="/login"><mat-icon>login</mat-icon> Log in</button>
+      <button mat-menu-item routerLink="/signup"><mat-icon>person_add</mat-icon> Get started</button>
+    </ng-container>
+    <ng-template #mobileMember>
+      <button mat-menu-item [routerLink]="dashboardUrl"><mat-icon>space_dashboard</mat-icon> Dashboard</button>
+      <button mat-menu-item [routerLink]="role === 'ADMIN' ? '/admin/profile' : '/user-dashboard/view-profile'">
+        <mat-icon>person_outline</mat-icon> My profile
+      </button>
+      <button mat-menu-item (click)="logout()"><mat-icon>logout</mat-icon> Log out</button>
+    </ng-template>
+  </mat-menu>
+</header>

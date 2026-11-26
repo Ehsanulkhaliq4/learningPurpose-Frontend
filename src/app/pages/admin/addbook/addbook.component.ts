@@ -1,9 +1,8 @@
+import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
-
-const BASIC_URL = "http://localhost:8080/";
+import baseUrl from '../../../services/helper';
 
 @Component({
   selector: 'app-addbook',
@@ -11,68 +10,62 @@ const BASIC_URL = "http://localhost:8080/";
   styleUrl: './addbook.component.css'
 })
 export class AddbookComponent {
-
   bookForm: FormGroup;
   pictureFile: File | null = null;
   pdfFile: File | null = null;
   pictureFileError = false;
   pdfFileError = false;
+  submitting = false;
 
   constructor(
     private fb: FormBuilder,
-     private http: HttpClient,
-     private snack:MatSnackBar) {
+    private http: HttpClient,
+    private snack: MatSnackBar
+  ) {
     this.bookForm = this.fb.group({
       description: ['', Validators.required],
       title: ['', Validators.required],
-      author: ['', Validators.required],
+      author: ['', Validators.required]
     });
   }
 
   onFileChange(event: any, fileType: string): void {
-    const file = event.target.files[0];
+    const file = event.target.files?.[0];
     if (fileType === 'picture') {
-      if (file && file.type.startsWith('image/')) {
-        this.pictureFile = file;
-        this.pictureFileError = false;
-      } else {
-        this.pictureFileError = true;
-      }
+      this.pictureFile = file?.type.startsWith('image/') ? file : null;
+      this.pictureFileError = !this.pictureFile;
     } else if (fileType === 'pdf') {
-      if (file && file.type === 'application/pdf') {
-        this.pdfFile = file;
-        this.pdfFileError = false;
-      } else {
-        this.pdfFileError = true;
-      }
+      this.pdfFile = file?.type === 'application/pdf' ? file : null;
+      this.pdfFileError = !this.pdfFile;
     }
   }
 
   onSubmit(): void {
-    if (this.bookForm.valid && this.pictureFile && this.pdfFile) {
-      const formData = new FormData();
-      formData.append('title', this.bookForm.get('title')?.value);
-      formData.append('author', this.bookForm.get('author')?.value);
-      formData.append('description', this.bookForm.get('description')?.value);
-      formData.append('bookPicture', this.pictureFile);
-      formData.append('pdfBook', this.pdfFile);
-
-      this.http.post(BASIC_URL+'api/create', formData)
-      // this.serv.createBook(formData)
-      .subscribe(
-        response => {
-          this.snack.open('Book Added Successfully !!!','Ok',{
-            duration:3000
-          })
-        },
-        error => {
-          this.snack.open('Something Happens wrong !!!','ERROR',{
-            duration:3000
-          })
-          console.error('Error uploading book', error);
-        }
-      );
+    if (this.bookForm.invalid || !this.pictureFile || !this.pdfFile) {
+      this.snack.open('Fill in all fields and attach a cover image plus PDF', 'OK', { duration: 4000 });
+      return;
     }
-  }
 
+    const formData = new FormData();
+    formData.append('title', this.bookForm.value.title);
+    formData.append('author', this.bookForm.value.author);
+    formData.append('description', this.bookForm.value.description);
+    formData.append('bookPicture', this.pictureFile);
+    formData.append('pdfBook', this.pdfFile);
+
+    this.submitting = true;
+    this.http.post(`${baseUrl}/api/create`, formData).subscribe({
+      next: () => {
+        this.submitting = false;
+        this.bookForm.reset();
+        this.pictureFile = null;
+        this.pdfFile = null;
+        this.snack.open('Book added to the store', 'OK', { duration: 4000 });
+      },
+      error: () => {
+        this.submitting = false;
+        this.snack.open('Could not upload the book. Try again.', 'OK', { duration: 5000 });
+      }
+    });
+  }
 }

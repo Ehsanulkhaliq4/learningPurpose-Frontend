@@ -1,0 +1,35 @@
+// ---------------------------------------------------------------------------
+// Learning Purpose — Material theme
+// Built from Angular Material's M2 theming API so every existing Material
+// component (cards, dialogs, form fields, menus…) speaks the same design
+// language as the custom UI below.
+// ---------------------------------------------------------------------------
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$lp-primary: mat.define-palette(mat.$indigo-palette, 600);
+$lp-accent: mat.define-palette(mat.$cyan-palette, 600);
+$lp-warn: mat.define-palette(mat.$red-palette, 600);
+
+$lp-typography: mat.define-typography-config(
+  $font-family: 'Inter, "Segoe UI", Roboto, sans-serif',
+  $headline-1: mat.define-typography-level(40px, 48px, 800, 'Plus Jakarta Sans, Inter, sans-serif'),
+  $headline-2: mat.define-typography-level(32px, 40px, 800, 'Plus Jakarta Sans, Inter, sans-serif'),
+  $headline-3: mat.define-typography-level(24px, 32px, 700, 'Plus Jakarta Sans, Inter, sans-serif'),
+  $subtitle-1: mat.define-typography-level(20px, 28px, 700, 'Plus Jakarta Sans, Inter, sans-serif'),
+  $button: mat.define-typography-level(14px, 20px, 600),
+  $body-1: mat.define-typography-level(15px, 24px, 400),
+);
+
+$lp-light-theme: mat.define-light-theme((
+  color: (
+    primary: $lp-primary,
+    accent: $lp-accent,
+    warn: $lp-warn,
+  ),
+  typography: $lp-typography,
+  density: 0,
+));
+
+@include mat.all-component-themes($lp-light-theme);

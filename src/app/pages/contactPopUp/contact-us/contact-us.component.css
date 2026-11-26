@@ -1,10 +1,30 @@
-.container{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.contact-dialog { width: min(620px, 88vw); }
+.contact-art { position: relative; height: 200px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg, #eef2ff, #ecfeff); }
+.contact-art img { position: relative; z-index: 1; height: 180px; width: 180px; object-fit: contain; }
+.art-fallback { position: absolute; z-index: 0; color: var(--primary); }
+.art-fallback .mat-icon { font-size: 90px; width: 90px; height: 90px; }
+.art-orbit { position: absolute; width: 220px; height: 220px; right: -70px; top: -110px; border-radius: 50%; background: rgba(99,102,241,.12); }
+.contact-content { padding: 24px 28px 8px; }
+.contact-content h2 { margin: 6px 0 8px; font-size: 24px; }
+.contact-content > p { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0 0 20px; }
+.contact-list { display: flex; flex-direction: column; gap: 10px; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 13px;
+  background: #fcfdff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .2s ease, background .2s ease;
 }
-img{
-    height: 300px;
-    width: 300px;
-    border-radius: 50%;
-}
+a.contact-item:hover { border-color: #c7d2fe; background: var(--primary-soft); text-decoration: none; }
+.contact-icon { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 11px; background: var(--primary-soft); color: var(--primary-dark); }
+.contact-icon .mat-icon { font-size: 20px; width: 20px; height: 20px; }
+.contact-item > span:nth-child(2) { min-width: 0; }
+.contact-item small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-light); }
+.contact-item strong { display: block; font-size: 13px; word-break: break-word; }
+.contact-arrow { margin-left: auto; color: var(--primary); font-size: 18px; width: 18px; height: 18px; }
+mat-dialog-actions { padding: 14px 28px 22px !important; }

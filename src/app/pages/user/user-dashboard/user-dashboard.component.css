@@ -1,18 +1,3 @@
-/* Default styles */
-.dev-menu {
-    display: block; /* Display dev-menu by default */
-    position:sticky;
-}
-.mob-menu {
-    display: none; /* Hide mob-menu by default */
-}
-
-/* Media query for screen width less than 1030px */
-@media screen and (max-width: 1250px) {
-    .dev-menu {
-        display: none; /* Hide dev-menu */
-    }
-    .mob-menu {
-        display: block; /* Display mob-menu */
-    }
-}
+.dash-topbar { position: sticky; top: var(--nav-height); z-index: 10; }
+.dash-topbar strong { font-family: var(--font-heading); font-size: 15px; }
+.topbar-avatar { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; background: var(--primary-soft); }

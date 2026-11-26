@@ -1,85 +1,68 @@
-<mat-card>
-  <h1 class="upadd">Add New Blog</h1>
-  <div class="container">
-    <div class="row">
-      <div class="col-md-10 offset-md-1">
-        <form [formGroup]="postForm" (ngSubmit)="createPost()">
-          <!-- file select container -->
-          <div class="file-upload-container">
-            <label class="file-upload-label">
-              <span>Select a File</span>
-              <input
-                type="file"
-                id="fileInput"
-                (change)="onFileSelected($event)"
-                hidden
-                name="postImage"
-              />
-              <mat-icon>attach_file</mat-icon>
-            </label>
-            <div *ngIf="selectedFile" class="image-preview">
-              <div class="circle-image">
-                <img
-                  [src]="imagePreview"
-                  alt="Selected Image"
-                  class="preview-image"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- inputs -->
-          <mat-form-field appearance="outline">
-            <mat-label>Title</mat-label>
-            <input matInput formControlName="name" />
-            <mat-error *ngIf="postForm.get('name')?.hasError('required')">
-              Title is Requird !!!
-            </mat-error>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Content</mat-label>
-            <input matInput formControlName="content" />
-            <mat-error *ngIf="postForm.get('content')?.hasError('required')">
-              Content is Requird !!!
-            </mat-error>
-          </mat-form-field>
-          <mat-form-field appearance="outline">
-            <mat-label>Posted By</mat-label>
-            <input matInput formControlName="postedBy" />
-            <mat-error *ngIf="postForm.get('postedBy')?.hasError('required')">
-              Field is Requird !!!
-            </mat-error>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Tags</mat-label>
-            <mat-chip-grid #chipGrid aria-label="Enter Tags">
-              <mat-chip-row
-                *ngFor="let tag of tags; let i = index"
-                (remove)="remove(tag)"
-                >{{ tag }}
-              </mat-chip-row>
-              <input
-                placeholder="Enter New Chip"
-                [matChipInputFor]="chipGrid"
-                (matChipInputTokenEnd)="add($event)"
-                formControlName="tags"
-              />
-            </mat-chip-grid>
-            <mat-hint>Place tags carefully it will not be edited</mat-hint>
-          </mat-form-field>
-          <button
-            mat-raised-button
-            color="primary"
-            style="float: right; margin-bottom: 20px"
-            [disabled]="!postForm.valid"
-            type="submit"
-          >
-            Create New Post
-          </button>
-        </form>
-      </div>
+<div class="page-wrap form-page blog-form-page">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Community</span>
+      <h1>Write a blog post</h1>
+      <p class="page-subtitle">Share something worth reading with the community.</p>
     </div>
+    <a class="btn btn-outline" routerLink="/user-dashboard/view-all-blogs"><mat-icon>arrow_back</mat-icon> All blogs</a>
   </div>
-</mat-card>
+
+  <div class="panel form-panel">
+    <h2 class="form-section-title"><mat-icon>image_outlined</mat-icon> Cover image</h2>
+    <label class="blog-upload" [class.has-image]="imagePreview">
+      <img *ngIf="imagePreview" [src]="imagePreview" alt="Cover preview">
+      <div *ngIf="!imagePreview" class="upload-placeholder">
+        <mat-icon>add_photo_alternate</mat-icon>
+        <strong>Click to choose a cover image</strong>
+        <span>JPG or PNG — this appears on your post card</span>
+      </div>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*">
+    </label>
+
+    <h2 class="form-section-title section-spaced"><mat-icon>edit_note</mat-icon> Your story</h2>
+    <form [formGroup]="postForm" (ngSubmit)="createPost()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="name" placeholder="An attention-grabbing title">
+        <mat-icon matPrefix>title</mat-icon>
+        <mat-error *ngIf="postForm.get('name')?.hasError('required')">Title is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Content</mat-label>
+        <textarea matInput formControlName="content" rows="9" placeholder="Write your story here…"></textarea>
+        <mat-hint align="end">{{ postForm.get('content')?.value?.length || 0 }} / 5000</mat-hint>
+        <mat-error *ngIf="postForm.get('content')?.hasError('required')">Content is required</mat-error>
+      </mat-form-field>
+
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Posted by</mat-label>
+          <input matInput formControlName="postedBy" placeholder="Your name">
+          <mat-icon matPrefix>person_outline</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tags</mat-label>
+          <mat-chip-grid #chipGrid aria-label="Add tags">
+            <mat-chip-row *ngFor="let tag of tags" (removed)="remove(tag)">
+              {{ tag }}
+              <button matChipRemove type="button" aria-label="Remove tag"><mat-icon>cancel</mat-icon></button>
+            </mat-chip-row>
+            <input placeholder="Type and press Enter" [matChipInputFor]="chipGrid"
+                   (matChipInputTokenEnd)="add($event)">
+          </mat-chip-grid>
+          <mat-hint>Press Enter after each tag.</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary btn-lg" type="submit" [disabled]="submitting || postForm.invalid">
+          <mat-icon>publish</mat-icon> {{ submitting ? 'Publishing…' : 'Publish post' }}
+        </button>
+        <a class="btn btn-ghost" routerLink="/user-dashboard/view-all-blogs">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

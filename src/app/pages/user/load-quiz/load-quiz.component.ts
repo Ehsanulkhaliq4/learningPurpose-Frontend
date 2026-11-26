@@ -1,48 +1,74 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CategoryService } from '../../../services/category.service';
+import { DashboardService, DashboardStats } from '../../../services/dashboard.service';
+import { LoginService } from '../../../services/login.service';
 import { QuizService } from '../../../services/quiz.service';
-import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-load-quiz',
   templateUrl: './load-quiz.component.html',
   styleUrl: './load-quiz.component.css'
 })
-export class LoadQuizComponent implements OnInit{
+export class LoadQuizComponent implements OnInit {
+  catId: any = 0;
+  quizzes: any[] = [];
+  categoryName = 'All quizzes';
+  stats: DashboardStats | null = null;
+  loading = true;
+  firstName = '';
 
-  catId:any;
-  quizzes:any;
-
-  constructor(private _route:ActivatedRoute,private _quiz:QuizService){}
+  constructor(
+    private route: ActivatedRoute,
+    private quizService: QuizService,
+    private categoryService: CategoryService,
+    private dashboardService: DashboardService,
+    private login: LoginService,
+    private snack: MatSnackBar
+  ) {}
 
   ngOnInit(): void {
-    
-    this._route.params.subscribe((params)=>{
-      console.log(params);
-      this.catId=params['catId'];
+    this.firstName = this.login.getUser()?.firstName ?? this.login.getUser()?.username ?? 'there';
+
+    this.dashboardService.getStats().subscribe({
+      next: (stats) => this.stats = stats,
+      error: () => { /* stats are optional */ }
+    });
+
+    this.route.params.subscribe((params) => {
+      this.catId = params['catId'];
+      this.loading = true;
+
       if (this.catId == 0) {
-        this._quiz.getActiveQuizzes().subscribe(
-          (data:any)=>{
-            this.quizzes = data;
-          },(error)=>{
-            console.log(error);
-            Swal.fire('Error','Error in loading data from server','error');
-          }
-        )
-      }else{
-        console.log("Load Specific Quiz");
-        this._quiz.getActiveQuizzesOfCategory(this.catId).subscribe(
-          (data)=>{
-            this.quizzes = data
+        this.quizService.getActiveQuizzes().subscribe({
+          next: (data: any) => {
+            this.quizzes = data as any[];
+            this.loading = false;
           },
-          (error)=>{
-            Swal.fire('Error','Error in loading quiz from server','error');
-            console.log(error);
-            
-          }
-        )
+          error: () => this.handleError()
+        });
+      } else {
+        this.categoryService.categories().subscribe({
+          next: (categories: any) => {
+            this.categoryName = categories.find((c: any) => c.cid == this.catId)?.title ?? 'Category quizzes';
+          },
+          error: () => { /* keep the generic title */ }
+        });
+        this.quizService.getActiveQuizzesOfCategory(this.catId).subscribe({
+          next: (data: any) => {
+            this.quizzes = data as any[];
+            this.loading = false;
+          },
+          error: () => this.handleError()
+        });
       }
-    })
+    });
   }
 
+  private handleError(): void {
+    this.loading = false;
+    this.quizzes = [];
+    this.snack.open('Could not load quizzes right now', 'OK', { duration: 4000 });
+  }
 }

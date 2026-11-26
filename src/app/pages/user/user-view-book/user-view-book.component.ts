@@ -3,7 +3,6 @@ import { BookService } from '../../../services/book.service';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BookPopupComponent } from '../../book-popup/book-popup.component';
-import { PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-user-view-book',
@@ -12,8 +11,8 @@ import { PageEvent } from '@angular/material/paginator';
 })
 export class UserViewBookComponent {
 
-  books:any=[];
-  bookId:any;
+  books: any[] = [];
+  loading = true;
 
   constructor(private bookService:BookService,
     public dialog: MatDialog,
@@ -32,30 +31,31 @@ export class UserViewBookComponent {
 
 
   getAllBook(){
-    this.bookService.getAllFiles().subscribe((response:any[])=>{
-      response.forEach(element=>{
-        element.processedImage = "data:image/jpeg;base64,"+ element.bookPicture;
-        this.books.push(element);
-      })
-    })
+    this.bookService.getAllFiles().subscribe({
+      next: (response: any[]) => {
+        this.books = response.map(book => ({
+          ...book,
+          processedImage: 'data:image/jpeg;base64,' + book.bookPicture
+        }));
+        this.loading = false;
+      },
+      error: () => { this.loading = false; }
+    });
   }
 
-  downloadFile(fileId:number):void{
-    this.bookService.downloadFile(fileId).subscribe(response=>{
-      const fileNameFromUrl ="LearningPurposeStoreBook";
-      if(fileNameFromUrl){
-        const contentType = response.headers.get("Content-Type")
-        const blob = new Blob([response.body],{ type:contentType});
-        const link = document.createElement("a");
-        link.href = window.URL.createObjectURL(blob);
-        link.download = fileNameFromUrl;
-        link.click();
-        window.URL.revokeObjectURL(link.href);
-        link.remove();
-      }else{
-        console.log("Unable to extract file");
-      }
-    })
+  downloadFile(fileId: number, title = 'Learning-Purpose-Book'): void {
+    this.bookService.downloadFile(fileId).subscribe(response => {
+      const header = response.headers.get('Content-Disposition');
+      const suggested = header?.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/)?.[1];
+      const contentType = response.headers.get('Content-Type') ?? 'application/pdf';
+      const blob = new Blob([response.body], { type: contentType });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = suggested?.replace(/['"]/g, '') || `${title}.pdf`;
+      link.click();
+      window.URL.revokeObjectURL(url);
+    });
   }
 
 

@@ -1,18 +1,38 @@
-<mat-card class="mt10">
-    <h1 class="upadd">All Categories</h1>
-    <mat-list>
-        @for (c of categories; track c) {
-          <mat-list-item>
-            <mat-icon matListItemIcon>category</mat-icon>
-            <div matListItemTitle>{{ c.title }}</div>
-            <div matListItemLine>{{ c.description }}</div>
-           
-          </mat-list-item>
-          <mat-divider></mat-divider>
-        }
-      </mat-list>
-    <div class="container text-center mt10 upadd">
-        <button mat-raised-button color="accent" routerLink="/admin/add-category">Add Category</button>
+<div class="page-wrap">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Exam portal</span>
+      <h1>Categories</h1>
+      <p class="page-subtitle">Group your quizzes into subjects learners can browse.</p>
     </div>
-</mat-card>
+    <a class="btn btn-primary" routerLink="/admin/add-category"><mat-icon>add</mat-icon> Add category</a>
+  </div>
 
+  <div class="panel" *ngIf="categories?.length; else emptyCategories">
+    <div class="category-row" *ngFor="let category of categories; let last = last"
+         [class.last]="last">
+      <span class="category-icon"><mat-icon>category</mat-icon></span>
+      <div>
+        <h3>{{ category.title }}</h3>
+        <p>{{ category.description || 'No description provided.' }}</p>
+      </div>
+      <div class="category-actions">
+        <span class="badge badge-primary">Category</span>
+        <button class="icon-btn danger" type="button" (click)="deleteCategory(category)"
+                [disabled]="deletingId === category.cid"
+                [attr.aria-label]="'Delete ' + category.title" title="Delete category">
+          <mat-icon>{{ deletingId === category.cid ? 'hourglass_top' : 'delete_outline' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyCategories>
+    <div class="surface empty-state">
+      <mat-icon>category</mat-icon>
+      <h3>No categories yet</h3>
+      <p>Create your first category to organise quizzes.</p>
+      <a class="btn btn-primary" routerLink="/admin/add-category">Add category</a>
+    </div>
+  </ng-template>
+</div>

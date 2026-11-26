@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-import { PostService } from '../../../services/post.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { BookService } from '../../../services/book.service';
+import { PostService } from '../../../services/post.service';
 
 @Component({
   selector: 'app-search-blog',
@@ -9,30 +8,35 @@ import { BookService } from '../../../services/book.service';
   styleUrl: './search-blog.component.css'
 })
 export class SearchBlogComponent {
+  results: any[] = [];
+  name = '';
+  searched = false;
+  loading = false;
 
-  result:any=[]=[];
-  name:any="";
-  books:any=[]=[];
+  constructor(private postService: PostService, private snack: MatSnackBar) {}
 
-  constructor(private postService:PostService,
-    private _snack:MatSnackBar,
-    private bookService:BookService
-  ){}
+  searchByName(): void {
+    if (!this.name.trim()) {
+      this.snack.open('Enter a keyword to search', 'OK', { duration: 3000 });
+      return;
+    }
 
-
-  searchByName(){
-    this.result = [];
-    this.postService.searchByName(this.name).subscribe(
-      (res)=>{
-        
-        res.forEach(element => {
-          element.processedImg = 'data:image/jpeg;base64,'+element.dto.byteImg;
-          this.result.push(element)})
-        
-      },(err)=>{
-        this._snack.open("Please Enter Some Keyword","Ok")
+    this.loading = true;
+    this.postService.searchByName(this.name.trim()).subscribe({
+      next: (response: any) => {
+        this.results = (response as any[]).map(post => ({
+          ...post,
+          processedImg: 'data:image/jpeg;base64,' + post.dto?.byteImg
+        }));
+        this.searched = true;
+        this.loading = false;
+      },
+      error: () => {
+        this.results = [];
+        this.searched = true;
+        this.loading = false;
+        this.snack.open('Could not search right now', 'OK', { duration: 4000 });
       }
-    )
+    });
   }
-
 }

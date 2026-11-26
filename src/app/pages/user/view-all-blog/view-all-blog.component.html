@@ -1,27 +1,39 @@
-<div class="card-container" *ngFor="let item of allPost">
-    <mat-card>
-        <mat-card-header>
-            <div mat-card-avatar class="example-header-image"></div>
-                <mat-card-title>{{item.name}}</mat-card-title>
-                <mat-card-subtitle>Posted by : {{ item.postedBy }} | Posted On : {{ item.date | date:'medium'}}</mat-card-subtitle>
-        </mat-card-header>
+<div class="page-wrap">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Community</span>
+      <h1>All blogs</h1>
+      <p class="page-subtitle">Stories, tips and ideas from fellow learners.</p>
+    </div>
+    <div class="row">
+      <a class="btn btn-outline" routerLink="/user-dashboard/search-blog"><mat-icon>search</mat-icon> Search</a>
+      <a class="btn btn-primary" routerLink="/user-dashboard/create-post"><mat-icon>post_add</mat-icon> Write a blog</a>
+    </div>
+  </div>
 
-        <mat-grid-list cols="5">
-            <mat-grid-tile [colspan]="2" [rowspan]="1">
-                <img [src]="item.processedImg" class="post-img" alt="Card Image"/>
-            </mat-grid-tile>
-            <mat-grid-tile [colspan]="3" [rowspan]="1">
-                <mat-card-content>
-                    {{item.content.lenth > 600 ? item.content.substr(0,600) + '...' : item.content}}
-                </mat-card-content>
-            </mat-grid-tile>
-        </mat-grid-list>
-        <hr>
-        <mat-card-actions>
-            <button mat-raised-button color="accent" style="margin-left: 5px;">{{item.viewContent}}
-            <mat-icon>remove_red_eye</mat-icon>
-            </button>
-            <button mat-raised-button color="primary" style="margin-left: 5px;" routerLink="/user-dashboard/view-blog/{{item.id}}">view Post</button>
-        </mat-card-actions>
-    </mat-card>
+  <div class="content-grid" *ngIf="allPost?.length; else emptyPosts">
+    <article class="item-card" *ngFor="let post of allPost">
+      <img class="item-card-image" [src]="post.processedImg" alt="Blog cover">
+      <div class="item-card-body">
+        <h3>{{ post.name }}</h3>
+        <div class="meta">by {{ post.postedBy }} · {{ post.date | date:'mediumDate' }}</div>
+        <p class="truncate">{{ post.content?.length > 240 ? (post.content | slice:0:240) + '…' : post.content }}</p>
+        <div class="tag-row" *ngIf="post.tags?.length">
+          <span class="badge badge-primary" *ngFor="let tag of post.tags">#{{ tag }}</span>
+        </div>
+      </div>
+      <div class="item-card-actions">
+        <span class="badge"><mat-icon>remove_red_eye</mat-icon> {{ post.viewContent }}</span>
+        <a class="btn btn-primary btn-sm" [routerLink]="['/user-dashboard/view-blog', post.id]">Read post</a>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #emptyPosts>
+    <div class="surface empty-state">
+      <mat-icon>article</mat-icon>
+      <h3>No blogs yet</h3>
+      <p>Check back soon or write the first one yourself.</p>
+    </div>
+  </ng-template>
 </div>

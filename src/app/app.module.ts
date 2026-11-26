@@ -70,6 +70,7 @@ import { TeamComponent } from './pages/team/team.component';
 import { ForgotpasswordComponent } from './pages/forgotpassword/forgotpassword.component';
 import { VerifyOtpComponent } from './pages/changePasswordPages/verify-otp/verify-otp.component';
 import { ChangePasswordPageComponent } from './pages/changePasswordPages/change-password-page/change-password-page.component';
+import { LearnerHomeComponent } from './pages/user/learner-home/learner-home.component';
 
 @NgModule({
   declarations: [
@@ -115,6 +116,7 @@ import { ChangePasswordPageComponent } from './pages/changePasswordPages/change-
     ForgotpasswordComponent,
     VerifyOtpComponent,
     ChangePasswordPageComponent,
+    LearnerHomeComponent,
   ],
   imports: [
     MatDialogModule,

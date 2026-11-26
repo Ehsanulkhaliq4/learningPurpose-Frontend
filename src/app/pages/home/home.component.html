@@ -1,91 +1,172 @@
-<div class="landing-container">
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-mesh" aria-hidden="true"></div>
 
-    <!-- Hero section -->
-  <div class="hero-section">
-    <h1 style="font-weight: bold">Welcome to Learning Purpose</h1>
-    <p>
-      The ultimate platform designed to elevate your educational experience.
-      Whether you're preparing for exams, seeking the best educational books, or
-      looking to engage with a community of knowledge seekers through our blogs,
-      we've got you covered. Our Exam Portal offers comprehensive resources and
-      analytics to help you excel, our Book Store provides a curated collection
-      of must-read academic materials, and our Blog is a space for sharing
-      insights and staying informed about the latest trends in education. Join
-      us and take the next step in your learning journey today!
-    </p>
-    <button routerLink="/login">Get Started !</button>
-  </div>
+  <div class="container hero-grid">
+    <div class="hero-copy fade-up">
+      <span class="hero-pill"><span class="pulse-dot"></span> A smarter way to study</span>
 
-  <section id="about">
-    <p class="section__text__p1">Explore Amazing</p>
-    <h1 class="title">Feature's</h1>
-  </section>
+      <h1>Learning that feels <span class="gradient-text">purposeful.</span></h1>
 
-
-  <div class="cards">
-  <div class="card">
-    <div class="icon">
-        <img class="image-height" src="assets/books.png" alt="Server Error !!!">
-    </div>
-    <p class="title-card">Book Store</p>
-    <p class="text">Check all your favourites books in one place.</p>
-  </div>
-
-  <div class="card">
-    <div class="icon">
-        <img class="image-height" src="assets/blog.png" alt="Server Error !!!">
-    </div>
-    <p class="title-card">Blog's Collection</p>
-    <p class="text"> Unlock a world of knowledge and inspiration with every blog post.</p>
-  </div>
-
-  <div class="card">
-    <div class="icon">
-        <img class="image-height" src="assets/exam-card.png" alt="Server Error !!!">
-    </div>
-    <p class="title-card">Exam Portal</p>
-    <p class="text">Exams are the stepping stones to your future success.</p>
-  </div>
-</div>
-   <!-- About me Section -->
-<section id="about">
-    <p class="section__text__p1">Get To Know More</p>
-    <h1 class="title">About Me</h1>
-  </section>
-
-  <div class="container">
-    <div class="image-side">
-      <img src="/assets/knowledge.gif" alt="Placeholder Image" />
-    </div>
-    <div class="text-side">
-      <p>
-        Welcome to Learning Purpose, your comprehensive educational companion.
-        This app is designed to cater to all your learning needs with three
-        main features: the Exam Portal, Blogs, and PDF Books. The Exam Portal
-        provides a robust platform to prepare for your exams with extensive
-        resources, practice tests, and detailed analytics to track your
-        progress. Our Blogs section keeps you engaged and informed with
-        insightful articles, tips, and the latest trends in the education
-        world. Additionally, the PDF Books section offers a curated collection
-        of essential academic materials, making it easier to access the best
-        educational books anytime, anywhere. With Learning Purpose, you have
-        everything you need to excel in your educational journey. The ultimate
-        platform designed to elevate your educational experience. Whether
-        you're preparing for exams, seeking the best educational books, or
-        looking to engage with a community of knowledge seekers through our
-        blogs, we've got you covered.
+      <p class="hero-lead">
+        Practice exams, a curated book store and a community of ideas — brought
+        together in one calm, focused place. Show up, learn something real, and
+        keep moving forward.
       </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" routerLink="/signup">
+          Start learning <mat-icon>arrow_forward</mat-icon>
+        </a>
+        <a class="btn btn-outline btn-lg" href="#features">See what's inside</a>
+      </div>
+
+      <div class="hero-highlights">
+        <div *ngFor="let item of highlights">
+          <strong>{{ item.value }}</strong>
+          <span>{{ item.label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-up delay-1" aria-hidden="true">
+      <div class="visual-panel">
+        <div class="panel-top">
+          <span class="panel-dots"><i></i><i></i><i></i></span>
+          <span class="panel-title">My learning</span>
+          <span class="panel-chip">This week</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="mini-stat">
+            <span class="mini-icon primary"><mat-icon>quiz</mat-icon></span>
+            <div>
+              <small>Quizzes completed</small>
+              <strong>12</strong>
+            </div>
+            <span class="mini-trend">+18%</span>
+          </div>
+
+          <div class="mini-stat">
+            <span class="mini-icon cyan"><mat-icon>menu_book</mat-icon></span>
+            <div>
+              <small>Books in your shelf</small>
+              <strong>08</strong>
+            </div>
+            <span class="mini-trend">+3 new</span>
+          </div>
+
+          <div class="progress-card">
+            <div class="row-between">
+              <span>Your weekly goal</span>
+              <strong>75%</strong>
+            </div>
+            <div class="progress-track"><span></span></div>
+            <small>3 of 4 study sessions complete</small>
+          </div>
+
+          <div class="mini-list">
+            <div><span class="list-dot violet"></span><span>Computer Science</span><b>Ready</b></div>
+            <div><span class="list-dot amber"></span><span>Core Concepts</span><b>In progress</b></div>
+            <div><span class="list-dot green"></span><span>Current Affairs</span><b>New</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card float-top">
+        <span class="float-icon"><mat-icon>emoji_events</mat-icon></span>
+        <div><strong>New personal best!</strong><small>You scored 92% today</small></div>
+      </div>
+
+      <div class="float-card float-bottom">
+        <span class="float-icon cyan"><mat-icon>article</mat-icon></span>
+        <div><strong>3 new blogs</strong><small>From the community</small></div>
+      </div>
     </div>
   </div>
+</section>
 
-  <mat-divider></mat-divider>
-  <footer>
-    <div class="footer-content">
-      <p>&copy; 2024 Learning Purpose. All rights reserved.</p>
-      <nav>
-        <a mat-button routerLink="/team-member">Team</a>
-        <a mat-button (click)="openpopup()">Contact Us</a>
-      </nav>
+<!-- Features -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head center fade-up">
+      <span class="eyebrow">One platform, three ways to grow</span>
+      <h2>Everything in one place</h2>
+      <p>No scattered tabs, no noise. Just the tools that help you learn better.</p>
     </div>
-  </footer>
-</div>
+
+    <div class="feature-grid">
+      <a *ngFor="let feature of features; let i = index"
+         class="feature-card fade-up"
+         [class.delay-1]="i === 1"
+         [class.delay-2]="i === 2"
+         [routerLink]="feature.route">
+        <span class="feature-icon" [ngClass]="feature.tone">
+          <mat-icon>{{ feature.icon }}</mat-icon>
+        </span>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+        <span class="feature-link">Explore <mat-icon>arrow_forward</mat-icon></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section how-section" id="how-it-works">
+  <div class="container">
+    <div class="section-head center fade-up">
+      <span class="eyebrow">Simple by design</span>
+      <h2>Start in three steps</h2>
+      <p>From signing up to your first win — the whole flow takes minutes.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step fade-up" *ngFor="let step of steps; let i = index" [class.delay-1]="i === 1" [class.delay-2]="i === 2">
+        <span class="step-number">{{ step.number }}</span>
+        <span class="step-icon"><mat-icon>{{ step.icon }}</mat-icon></span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section about-section">
+  <div class="container about-grid">
+    <div class="about-art fade-up">
+      <img src="assets/knowledge.gif" alt="A learner exploring knowledge">
+    </div>
+    <div class="about-copy fade-up delay-1">
+      <span class="eyebrow">Why Learning Purpose</span>
+      <h2>Built for the way you actually learn</h2>
+      <p>
+        Learning Purpose brings your study material, practice tests and ideas
+        together. Prepare for exams with timed quizzes, explore academic books
+        in the PDF store, and stay curious through blogs written by people on
+        the same journey as you.
+      </p>
+      <ul class="check-list">
+        <li><mat-icon>check_circle</mat-icon> Focused, distraction-free experience</li>
+        <li><mat-icon>check_circle</mat-icon> Practice anytime, from any device</li>
+        <li><mat-icon>check_circle</mat-icon> A community that learns out loud</li>
+      </ul>
+      <a class="btn btn-soft" routerLink="/team-member">Meet the team <mat-icon>arrow_forward</mat-icon></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="container cta-inner fade-up">
+    <div>
+      <h2>Ready for your next step?</h2>
+      <p>Join the platform and turn everyday study into real progress.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" routerLink="/signup">Create free account</a>
+      <button class="btn btn-outline btn-lg" type="button" (click)="openpopup()">Talk to us</button>
+    </div>
+  </div>
+</section>

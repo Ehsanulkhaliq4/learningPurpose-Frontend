@@ -1,54 +1,57 @@
-<div *ngIf="postData" class="card-container">
-    <mat-card>
-        <mat-card-header>
-            <div mat-card-avatar class="example-header-image"></div>
-                <mat-card-title>{{postData.name}}</mat-card-title>
-                <mat-card-subtitle>Posted by : {{ postData.postedBy }} | Posted On : {{ postData.date | date:'medium'}}</mat-card-subtitle>
-        </mat-card-header>
-        <img mat-card-image [src]="existingImage"  height="400px" class="img" alt="Post Image">
-        <mat-card-content>
-            {{postData.content}}
-        </mat-card-content>
-        <hr>
-        <mat-chip-set>
-            <mat-chip *ngFor="let tag of postData.tags">{{tag}}</mat-chip>
-        </mat-chip-set>
-        <mat-card-actions>
-            <button mat-raised-button color="accent" style="margin-left: 5px;">{{postData.viewContent}}
-                <mat-icon>remove_red_eye</mat-icon>
-                </button>
-        </mat-card-actions>
-    </mat-card>
-    <mat-card class="comment-card">
-        <mat-card-content>
-            <h4>Publish Your Comment</h4>
-            <div>
-                <form [formGroup]="commentForm">
-                    <mat-form-field appearance="fill">
-                        <mat-label>Content</mat-label>
-                        <textarea matInput appearance="fill" formControlName="content"></textarea>
-                    </mat-form-field>
-                    <mat-form-field appearance="fill">
-                        <mat-label>Posted By</mat-label>
-                        <input matInput formControlName="postedBy">
-                    </mat-form-field>
-                    <button mat-raised-button (click)="publishComment()" color="primary" style="float:right" [disabled]="!commentForm.valid">Publish Comment</button>
-                </form>
-            </div>
-        </mat-card-content>
-    </mat-card>
+<div class="page-wrap post-page" *ngIf="postData && !loading; else postLoading">
+  <a class="back-link" routerLink="/user-dashboard/view-all-blogs"><mat-icon>arrow_back</mat-icon> All blogs</a>
 
-    <div style="margin-top: 10px;">
-        <h4>Comments</h4>
-        <mat-card style="margin-top: 10px;" *ngFor="let comment of comments">
-            <mat-card-header>
-                <div mat-card-avatar class="example-header-image"></div>
-                <mat-card-title>{{comment.postedBy}}</mat-card-title>
-                <mat-card-subtitle>{{ comment.createdAt | date:'medium' }}</mat-card-subtitle>
-            </mat-card-header>
-            <mat-card-content>{{ comment.content }}</mat-card-content>
-        </mat-card>
+  <article class="panel post-article fade-up">
+    <div class="post-cover" *ngIf="existingImage">
+      <img [src]="existingImage" alt="Cover of {{ postData.name }}">
     </div>
+    <div class="post-body">
+      <div class="tag-row">
+        <span class="badge badge-primary" *ngFor="let tag of postData.tags">#{{ tag }}</span>
+      </div>
+      <h1>{{ postData.name }}</h1>
+      <div class="post-meta">
+        <span class="avatar-fallback">{{ (postData.postedBy || 'A').charAt(0) }}</span>
+        <span><strong>{{ postData.postedBy }}</strong><small>{{ postData.date | date:'medium' }}</small></span>
+        <span class="badge"><mat-icon>remove_red_eye</mat-icon> {{ postData.viewContent }} views</span>
+      </div>
+      <div class="post-content">{{ postData.content }}</div>
+    </div>
+  </article>
 
+  <section class="panel comment-panel fade-up">
+    <h2><mat-icon>forum</mat-icon> Join the conversation</h2>
+    <form [formGroup]="commentForm" (ngSubmit)="publishComment()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Your comment</mat-label>
+        <textarea matInput rows="3" formControlName="content" placeholder="Share a thought…"></textarea>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Your name</mat-label>
+        <input matInput formControlName="postedBy" placeholder="Name shown with your comment">
+      </mat-form-field>
+      <button class="btn btn-primary" type="submit" [disabled]="commentForm.invalid">
+        <mat-icon>send</mat-icon> Publish comment
+      </button>
+    </form>
+
+    <div class="comments-section" *ngIf="comments.length">
+      <h3>{{ comments.length }} {{ comments.length === 1 ? 'comment' : 'comments' }}</h3>
+      <div class="comment" *ngFor="let comment of comments">
+        <span class="avatar-fallback">{{ (comment.postedBy || 'U').charAt(0) }}</span>
+        <div>
+          <strong>{{ comment.postedBy }}</strong>
+          <small>{{ comment.createdAt | date:'medium' }}</small>
+          <p>{{ comment.content }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
+<ng-template #postLoading>
+  <div class="surface empty-state">
+    <mat-icon>hourglass_top</mat-icon>
+    <h3>Loading post…</h3>
+  </div>
+</ng-template>

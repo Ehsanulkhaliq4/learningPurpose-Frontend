@@ -1,57 +1,31 @@
-<div class="bootstrap-wrapper">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-2" class="dev-menu">
-                <app-sidebar></app-sidebar>
-            </div>
-            <div class="mob-menu" style="margin-top: 10px; margin-left: 20px;"><button mat-button [matMenuTriggerFor]="animals">
-                <mat-icon>menu</mat-icon>Menu</button>
-                <mat-menu #animals="matMenu">
-                <button mat-menu-item routerLink="/admin">
-                    <mat-icon aria-hidden="false">home</mat-icon> Home
-                </button>
-                <button mat-menu-item routerLink="/admin/profile">
-                    <mat-icon aria-hidden="false">account_circle</mat-icon> Profile
-                </button>
-                <button mat-menu-item routerLink="/admin/categories">
-                    <mat-icon aria-hidden="false">list</mat-icon> Categories
-                </button>
-                <button mat-menu-item routerLink="/admin/add-category">
-                    <mat-icon aria-hidden="false">add_circle_outline</mat-icon> Add Category
-                </button>
+<div class="dash-shell">
+  <aside class="dash-sidebar hide-mobile">
+    <app-sidebar></app-sidebar>
+  </aside>
 
-                <button mat-menu-item routerLink="/admin/quizzes">
-                    <mat-icon aria-hidden="false">quiz</mat-icon> Quizzez
-                </button>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <button class="icon-btn" [matMenuTriggerFor]="adminMenu" aria-label="Open navigation">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <strong>Admin workspace</strong>
+      <span class="spacer"></span>
+      <span class="badge badge-primary">{{ userName }}</span>
 
-
-                <button mat-menu-item routerLink="/admin/add-quiz">
-                    <mat-icon aria-hidden="false">add</mat-icon> Add Quizz
-                </button>
-
-                <button mat-menu-item routerLink="/admin/create-post">
-                    <mat-icon aria-hidden="false">post_add</mat-icon> Add Blog
-                </button>
-
-                <button mat-menu-item routerLink="/admin/view-all-blogs">
-                    <mat-icon aria-hidden="false">view_list</mat-icon> View All Blogs
-                </button>
-
-                <button mat-menu-item routerLink="/admin/search-by-name">
-                    <mat-icon aria-hidden="false">search</mat-icon> Search Blogs
-                </button>
-
-                <button mat-menu-item routerLink="/admin/add-book">
-                    <mat-icon aria-hidden="false">add_box</mat-icon> Add Book
-                </button>
-                <button mat-menu-item routerLink="/admin/view-books">
-                    <mat-icon aria-hidden="false">book</mat-icon> View Books
-                </button>
-
-                </mat-menu></div>
-            <div class="col-md-10">    
-                <router-outlet></router-outlet>
-            </div>
-        </div>
+      <mat-menu #adminMenu="matMenu">
+        <button mat-menu-item routerLink="/admin"><mat-icon>home</mat-icon> Overview</button>
+        <button mat-menu-item routerLink="/admin/profile"><mat-icon>person_outline</mat-icon> Profile</button>
+        <button mat-menu-item routerLink="/admin/categories"><mat-icon>list</mat-icon> Categories</button>
+        <button mat-menu-item routerLink="/admin/quizzes"><mat-icon>quiz</mat-icon> Quizzes</button>
+        <button mat-menu-item routerLink="/admin/add-quiz"><mat-icon>add</mat-icon> Add quiz</button>
+        <button mat-menu-item routerLink="/admin/view-all-blogs"><mat-icon>article</mat-icon> Blogs</button>
+        <button mat-menu-item routerLink="/admin/view-books"><mat-icon>menu_book</mat-icon> Books</button>
+        <button mat-menu-item routerLink="/admin/view-users"><mat-icon>groups</mat-icon> Users</button>
+      </mat-menu>
     </div>
+
+    <div class="dash-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
 </div>

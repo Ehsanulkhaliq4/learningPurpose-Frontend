@@ -35,8 +35,7 @@ export class AddQuizComponent implements OnInit{
       this.categories=data;
     },
     (error)=>{
-      console.log(error);
-      Swal.fire('Error','Error in loading data from Server','error')
+      this._snak.open('Could not load categories', 'OK', { duration: 4000 });
     }
    )
   }

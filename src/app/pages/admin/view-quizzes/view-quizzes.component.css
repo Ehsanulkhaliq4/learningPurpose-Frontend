@@ -1,4 +1,1 @@
-.example-header-image {
-    background-image: url('../../../../assets/exam.png');
-    background-size: cover;
-  }
+.item-card .badge .mat-icon { font-size: 14px; width: 14px; height: 14px; }

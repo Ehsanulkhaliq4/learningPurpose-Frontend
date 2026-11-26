@@ -1,16 +1,30 @@
-<div *ngIf="bookData" style="width: 600px;">
+<div class="book-dialog" *ngIf="bookData; else loadingBook">
+  <div class="dialog-cover" *ngIf="existingImage">
+    <img [src]="existingImage" alt="Cover of {{ bookData.title }}">
+  </div>
+  <div class="dialog-body">
+    <span class="eyebrow">{{ bookData.contentType || 'PDF' }} · Book store</span>
     <h2 mat-dialog-title>{{ bookData.title }}</h2>
-    <mat-dialog-content class="mat-typography">
-      <h3>Posted by : ADMIN | Posted On : {{ bookData.postedDate | date:'medium'}}</h3>
-      <img mat-card-image [src]="existingImage" alt="Book Cover">
-      <p>{{bookData.description}}</p>
-      <hr>
-      <p>Author: <b>{{ bookData.author }}</b></p>
-      <p>Content-Type : {{bookData.contentType}}</p>
-    </mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close color="warn">Cancel</button>
-      <button mat-button color="primary" (click)="downloadFile(bookData.id)" [mat-dialog-close]="true" cdkFocusInitial >Download</button>
-    </mat-dialog-actions>
+    <p class="dialog-meta">by {{ bookData.author }} · {{ bookData.postedDate | date:'mediumDate' }}</p>
+    <p class="dialog-description">{{ bookData.description }}</p>
+
+    <div class="dialog-facts">
+      <div><small>Author</small><strong>{{ bookData.author }}</strong></div>
+      <div><small>Format</small><strong>{{ bookData.contentType || 'PDF' }}</strong></div>
+    </div>
+  </div>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-ghost" mat-dialog-close>Close</button>
+    <button class="btn btn-primary" type="button" (click)="downloadFile(bookData.id)" mat-dialog-close cdkFocusInitial>
+      <mat-icon>download</mat-icon> Download PDF
+    </button>
+  </mat-dialog-actions>
 </div>
- 
+
+<ng-template #loadingBook>
+  <div class="dialog-loading">
+    <mat-icon>hourglass_top</mat-icon>
+    <p>Loading book details…</p>
+  </div>
+</ng-template>

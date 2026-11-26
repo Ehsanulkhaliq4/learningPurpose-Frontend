@@ -1,41 +1,51 @@
-<div class="bootstrap-wrapper">
-    <div class="row">
-        <div class="col-md-6">
-            <mat-card>
-                <img src="/assets/user.gif" alt="">
-                <mat-card-title routerLink="/admin/view-users">Users</mat-card-title>
-            </mat-card>
-        </div>
-        <div class="col-md-6">
-        <mat-card>
-            <img src="/assets/list.gif" alt="">
-            <mat-card-title routerLink="/admin/categories">Categories</mat-card-title>
-        </mat-card>
-        </div>
-        <div class="col-md-6">
-        <mat-card>
-            <img src="/assets/online-quiz.gif" alt="">
-            <mat-card-title routerLink="/admin/quizzes">Quizzes</mat-card-title>
-        </mat-card>
-        </div>
-        <div class="col-md-6">
-        <mat-card>
-            <img src="/assets/view-page.gif" alt="">
-            <mat-card-title routerLink="/admin/search-by-name">Search</mat-card-title>
-        </mat-card>
-        </div>
-        <div class="col-md-6">
-        <mat-card>
-            <img src="/assets/manual.gif" alt="">
-            <mat-card-title routerLink="/admin/view-books">Books</mat-card-title>
-        </mat-card>
-        </div>
-        <div class="col-md-6">
-        <mat-card>
-            <img src="/assets/content.gif" alt="">
-            <mat-card-title routerLink="/admin/view-all-blogs">Blogs</mat-card-title>
-        </mat-card>
-        </div>
+<div class="page-wrap">
+  <section class="welcome-banner fade-up">
+    <div>
+      <span class="eyebrow">Admin workspace</span>
+      <h1>{{ greeting }}, {{ firstName }} 👋</h1>
+      <p>Here's a quick look at what's happening across Learning Purpose.</p>
     </div>
+    <div class="banner-actions">
+      <a class="btn btn-primary" routerLink="/admin/add-quiz"><mat-icon>add</mat-icon> New quiz</a>
+      <a class="btn btn-outline" routerLink="/admin/create-post"><mat-icon>post_add</mat-icon> Write blog</a>
+    </div>
+    <span class="banner-orb" aria-hidden="true"></span>
+  </section>
+
+  <div *ngIf="loadFailed" class="notice">
+    <mat-icon>info</mat-icon>
+    Live statistics are unavailable right now — showing placeholders.
   </div>
-  
+
+  <div class="stat-grid">
+    <a class="stat-card fade-up" *ngFor="let card of cards; let i = index"
+       [class.delay-1]="i % 3 === 1" [class.delay-2]="i % 3 === 2"
+       [routerLink]="card.route">
+      <span class="stat-icon" [ngClass]="card.tone"><mat-icon>{{ card.icon }}</mat-icon></span>
+      <div>
+        <div class="stat-value">{{ card.value }}</div>
+        <div class="stat-label">{{ card.label }}</div>
+      </div>
+      <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+    </a>
+  </div>
+
+  <div class="section-heading fade-up">
+    <div>
+      <span class="eyebrow">Jump back in</span>
+      <h2>Quick actions</h2>
+    </div>
+    <p>Everything you need, one click away.</p>
+  </div>
+
+  <div class="quick-grid">
+    <a class="quick-card fade-up" *ngFor="let link of quickLinks" [routerLink]="link.route">
+      <span class="quick-icon" [ngClass]="link.tone"><mat-icon>{{ link.icon }}</mat-icon></span>
+      <div>
+        <h3>{{ link.title }}</h3>
+        <p>{{ link.text }}</p>
+      </div>
+      <mat-icon class="quick-arrow">arrow_forward</mat-icon>
+    </a>
+  </div>
+</div>

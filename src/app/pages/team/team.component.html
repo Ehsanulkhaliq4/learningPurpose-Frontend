@@ -1,55 +1,46 @@
-<div class="landing-container">
-<section id="about">
-    <p class="section__text__p1">Get To know About</p>
-    <h1 class="title">Our Team Member's</h1>
+<div class="page-wrap team-page">
+  <section class="team-hero fade-up">
+    <span class="eyebrow">Behind the platform</span>
+    <h1>Built by people who love learning.</h1>
+    <p>Learning Purpose started as a final-year project with a simple goal — make exam practice and course material feel effortless for every student.</p>
+    <div class="hero-orbit" aria-hidden="true"></div>
   </section>
 
-  <div class="cards">
-    <div class="card">
-      <div class="icon">
-          <img class="image-height" src="assets/teamPhoto/ehsan.jpg" alt="Server Error !!!">
-      </div>
-      <p class="title-card">Ehsan ul khaliq</p>
-      <p class="text">Java , Spring Boot and Angular Developer.</p>
+  <div class="section-bar">
+    <div>
+      <span class="eyebrow">The builders</span>
+      <h2>Meet the team</h2>
     </div>
-  
-    <div class="card">
-      <div class="icon">
-          <img class="image-height" src="assets/teamPhoto/mohsin.jpg" alt="Server Error !!!">
+    <p>Design, engineering and everything in between.</p>
+  </div>
+
+  <div class="team-grid">
+    <article class="member-card fade-up" *ngFor="let member of builders; let i = index" [class.delay-1]="i === 1" [class.delay-2]="i === 2">
+      <div class="member-photo">
+        <img [src]="member.photo" [alt]="member.name" (error)="onImageError($event)">
+        <span class="member-fallback">{{ member.initials }}</span>
       </div>
-      <p class="title-card">Mohsin</p>
-      <p class="text"> JavaScript And Mysql Developer.</p>
-    </div>
-  
-    <div class="card">
-      <div class="icon">
-          <img class="image-height" src="assets/teamPhoto/Ali.jpeg" alt="Server Error !!!">
-      </div>
-      <p class="title-card">Ali Hassan</p>
-      <p class="text">Java and TypeScript Developer</p>
+      <h3>{{ member.name }}</h3>
+      <span class="member-role">{{ member.role }}</span>
+    </article>
+  </div>
+
+  <div class="section-bar supervisor-heading">
+    <div>
+      <span class="eyebrow">Guidance & support</span>
+      <h2>Our supervisor</h2>
     </div>
   </div>
 
-  <section id="about">
-    <p class="section__text__p1">Our Respected</p>
-    <h1 class="title">Supervisor</h1>
-  </section>
-  <div style="display: flex; align-items: center; justify-content: center;">
-    <div class="card">
-        <div class="icon">
-            <img class="image-height" src="assets/woman.png" alt="Server Error !!!">
-        </div>
-        <p class="title-card">Maam Ifrah Pervaiz</p>
-        <p class="text">Lecturer , University Of Okara.</p>
-      </div>
-  </div>
- 
-
-
-  <mat-divider></mat-divider>
-  <footer>
-    <div class="footer-content">
-      <p>&copy; 2024 Learning Purpose. All rights reserved.</p>
+  <article class="member-card supervisor fade-up">
+    <div class="member-photo">
+      <img [src]="supervisor.photo" [alt]="supervisor.name" (error)="onImageError($event)">
+      <span class="member-fallback">{{ supervisor.initials }}</span>
     </div>
-  </footer>
+    <div>
+      <h3>{{ supervisor.name }}</h3>
+      <span class="member-role">{{ supervisor.role }}</span>
+    </div>
+    <span class="badge badge-primary"><mat-icon>school</mat-icon> Mentor</span>
+  </article>
 </div>

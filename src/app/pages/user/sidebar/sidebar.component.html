@@ -1,31 +1,39 @@
-<mat-card id="sidebar">
-    <mat-action-list>
-        <div mat-subheader>Menu</div> 
-        <button mat-list-item routerLink="/user-dashboard/0">
-            <mat-icon aria-hidden="false" matListItemIcon>quiz</mat-icon> All Quizzes
-        </button>    
-        <button mat-list-item routerLink="/user-dashboard/view-profile">
-            <mat-icon aria-hidden="false" matListItemIcon>account_circle</mat-icon> Profile
-        </button>    
-    <button mat-list-item color="primary" [matMenuTriggerFor]="menu">
-        <mat-icon aria-hidden="false" matListItemIcon>quiz</mat-icon>Quiz Categories</button>
-    <mat-menu #menu="matMenu">
-        @for(c of categories; track c){
-     <button mat-menu-item [routerLink]="'/user-dashboard/'+c.cid">
-        <mat-icon matListItemIcon aria-hidden="false">quiz</mat-icon> {{c .title }}</button>
-    }
-   </mat-menu>
-    <button mat-list-item routerLink="/user-dashboard/create-post">
-        <mat-icon aria-hidden="false" matListItemIcon>post_add</mat-icon> Create Blog
-    </button> 
-    <button mat-list-item routerLink="/user-dashboard/view-all-blogs">
-        <mat-icon aria-hidden="false" matListItemIcon>view_list</mat-icon> View All Blogs
-    </button> 
-    <button mat-list-item routerLink="/user-dashboard/search-blog">
-        <mat-icon matListItemIcon aria-hidden="false">search</mat-icon> Search Blogs
-        </button>
-    <button mat-list-item routerLink="/user-dashboard/view-books">
-        <mat-icon matListItemIcon aria-hidden="false">book</mat-icon> Book Store
-        </button>
-    </mat-action-list>
-</mat-card>
+<a class="side-profile" routerLink="/user-dashboard/view-profile">
+  <img *ngIf="!avatarError" [src]="avatarUrl" alt="" (error)="avatarError = true">
+  <span *ngIf="avatarError" class="side-profile-fallback">{{ initials }}</span>
+  <span class="side-profile-copy">
+    <strong>{{ user?.firstName || user?.username || 'Learner' }}</strong>
+    <small>View your profile</small>
+  </span>
+  <mat-icon>chevron_right</mat-icon>
+</a>
+
+<nav class="side-nav" aria-label="Learning navigation">
+  <span class="side-label">Workspace</span>
+  <a routerLink="/user-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <mat-icon>space_dashboard</mat-icon> Home
+  </a>
+
+  <span class="side-label">Learn</span>
+  <a routerLink="/user-dashboard/0" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <mat-icon>quiz</mat-icon> All quizzes
+  </a>
+  <button class="side-link" [matMenuTriggerFor]="categoryMenu">
+    <mat-icon>category</mat-icon> Quiz categories
+    <mat-icon class="chevron">expand_more</mat-icon>
+  </button>
+  <mat-menu #categoryMenu="matMenu">
+    <button mat-menu-item *ngFor="let category of categories" [routerLink]="'/user-dashboard/' + category.cid">
+      <mat-icon>quiz</mat-icon> {{ category.title }}
+    </button>
+  </mat-menu>
+
+  <span class="side-label">Read</span>
+  <a routerLink="/user-dashboard/view-all-blogs" routerLinkActive="active"><mat-icon>article</mat-icon> All blogs</a>
+  <a routerLink="/user-dashboard/create-post" routerLinkActive="active"><mat-icon>post_add</mat-icon> Write a blog</a>
+  <a routerLink="/user-dashboard/search-blog" routerLinkActive="active"><mat-icon>search</mat-icon> Search blogs</a>
+  <a routerLink="/user-dashboard/view-books" routerLinkActive="active"><mat-icon>menu_book</mat-icon> Book store</a>
+
+  <span class="side-label">Account</span>
+  <a routerLink="/user-dashboard/view-profile" routerLinkActive="active"><mat-icon>person_outline</mat-icon> My profile</a>
+</nav>

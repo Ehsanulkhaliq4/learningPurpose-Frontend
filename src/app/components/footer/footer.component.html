@@ -1,1 +1,37 @@
-<p>footer works!</p>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-line">
+          <span class="brand-mark"><mat-icon>school</mat-icon></span>
+          <span class="brand-text">Learning<span>Purpose</span></span>
+        </div>
+        <p>One focused space to learn, practise and share what you know.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <a routerLink="/">Home</a>
+          <a routerLink="/signup">Create account</a>
+          <a routerLink="/login">Log in</a>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <a routerLink="/team-member">Our team</a>
+          <button type="button" (click)="openContact()">Contact us</button>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <a href="mailto:virtualsociety274&#64;gmail.com">virtualsociety274&#64;gmail.com</a>
+          <span>Lahore, Pakistan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {{ year }} Learning Purpose. Crafted for curious minds.</span>
+      <span class="footer-note"><mat-icon>favorite</mat-icon> Learn. Practise. Grow.</span>
+    </div>
+  </div>
+</footer>

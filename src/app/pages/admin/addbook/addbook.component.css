@@ -1,28 +1,26 @@
-.book-form-card {
-    max-width: 600px;
-    margin: 2rem auto;
-  }
-  
-  .full-width {
-    width: 100%;
-    margin-bottom: 1rem;
-  }
-  
-  .file-input-wrapper {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 1rem;
-  }
-  
-  .file-input-wrapper label {
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-  }
-  
-  .file-input-wrapper input[type="file"] {
-    border: 1px solid #ccc;
-    padding: 0.5rem;
-    border-radius: 4px;
-  }
-  
-  
+.section-spaced { margin-top: 28px; }
+.file-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.file-drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 26px 18px;
+  border: 1.5px dashed #c7d2fe;
+  border-radius: 14px;
+  background: #fafbff;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+.file-drop:hover { border-color: var(--primary); background: var(--primary-soft); }
+.file-drop.error { border-color: var(--danger); background: var(--danger-soft); }
+.file-drop .mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--primary); margin-bottom: 4px; }
+.file-drop strong { font-size: 13px; }
+.file-drop span { font-size: 11px; color: var(--muted); word-break: break-all; }
+.file-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+@media (max-width: 600px) {
+  .file-grid { grid-template-columns: 1fr; }
+}

@@ -1,41 +1,51 @@
-<div class="bootstrap-wrapper">
-    <div class="container-fluid">
-        <h1 class="upadd">Available Quizzes</h1>
-        <div class="row mt20" *ngIf="quizzes">
-            @for(q of quizzes;track q){
-            <div class="col-md-4">
-                <mat-card class="mb20">
-                    <mat-card-header>
-                        <div mat-card-avatar class="example-header-image"></div>
-                        <mat-card-title>
-                            {{ q.title }}
-                        </mat-card-title>
-                        <mat-card-subtitle>
-                            {{ q.category.title }}
-                        </mat-card-subtitle>
-                    </mat-card-header>
-                    <mat-card-content>
-                        <p class="truncate">{{ q.description }}</p>
-                    </mat-card-content>
-                    <mat-card-actions>
-                        <button mat-stroked-button color="accent" [routerLink]="'/user-dashboard/instructions/'+q.qId" class="ml10">START</button>
-                        <button mat-button color="accent">Questions : {{ q.numberOfQuestions }}</button>
-                      </mat-card-actions>
-                </mat-card>
-            </div>
-        }
-        <div class="col-md-12" *ngIf="quizzes.length==0">
-            <mat-card style="height: 60%;">
-                <mat-card-header>
-                    <mat-card-title>No Data Found</mat-card-title>
-                    <mat-card-subtitle>Category</mat-card-subtitle>
-                  </mat-card-header>
-                 <div class="text-center">
-                    <img mat-card-image src="/assets/error-404.png" height="40%">
-                    <h1 class="mt10">No quiz fall's in this category</h1>
-                 </div>
-            </mat-card>
-        </div>
-        </div>
+<div class="page-wrap">
+  <section class="quiz-banner fade-up">
+    <div>
+      <span class="eyebrow">Exam portal</span>
+      <h1>{{ categoryName }}</h1>
+      <p>Hi {{ firstName }}, pick a quiz below and see how much you know.</p>
     </div>
+    <div class="banner-stats" *ngIf="stats">
+      <div><strong>{{ stats.mine?.['availableQuizzes'] ?? quizzes.length }}</strong><span>Quizzes live</span></div>
+      <div><strong>{{ stats.mine?.['myBlogs'] ?? 0 }}</strong><span>Blogs written</span></div>
+      <div><strong>{{ stats.mine?.['categories'] ?? 0 }}</strong><span>Categories</span></div>
+    </div>
+    <span class="banner-orb" aria-hidden="true"></span>
+  </section>
+
+  <div class="section-bar">
+    <h2>Available quizzes</h2>
+    <span class="badge badge-primary">{{ quizzes.length }} found</span>
+  </div>
+
+  <div class="content-grid" *ngIf="quizzes?.length; else emptyQuizzes">
+    <article class="item-card fade-up" *ngFor="let quiz of quizzes">
+      <div class="item-card-body">
+        <div class="row-between" style="align-items:flex-start">
+          <span class="badge badge-primary"><span class="dot"></span> {{ quiz.category?.title }}</span>
+          <span class="badge badge-success">Live</span>
+        </div>
+        <h3 style="margin-top:14px">{{ quiz.title }}</h3>
+        <p class="truncate">{{ quiz.description }}</p>
+        <div class="tag-row">
+          <span class="badge"><mat-icon>help_outline</mat-icon> {{ quiz.numberOfQuestions }} questions</span>
+          <span class="badge"><mat-icon>score</mat-icon> {{ quiz.maxMarks }} marks</span>
+        </div>
+      </div>
+      <div class="item-card-actions">
+        <a class="btn btn-primary btn-sm" [routerLink]="['/user-dashboard/instructions', quiz.qId]">
+          Start quiz <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #emptyQuizzes>
+    <div class="surface empty-state">
+      <mat-icon>{{ loading ? 'hourglass_top' : 'quiz' }}</mat-icon>
+      <h3>{{ loading ? 'Loading quizzes…' : 'No quizzes here yet' }}</h3>
+      <p *ngIf="!loading">Try another category — new tests are added all the time.</p>
+      <a class="btn btn-outline" *ngIf="!loading" routerLink="/user-dashboard/0">Browse all quizzes</a>
+    </div>
+  </ng-template>
 </div>

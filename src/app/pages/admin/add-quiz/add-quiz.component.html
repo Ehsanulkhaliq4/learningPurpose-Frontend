@@ -1,57 +1,63 @@
-<mat-card>
-    <h1 class="upadd">Add New Quiz</h1>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-10 offset-md-1">
-                <form (ngSubmit)="addQuiz()">
-                    <!-- title -->
-                    <mat-form-field class="w100" appearance="outline">
-                        <mat-label>Enter Title</mat-label>
-                        <input required [(ngModel)]="quizData.title" type="text" name="title" placeholder="Enter Title Here" matInput />
-                    </mat-form-field>
-                    <!-- description -->
-                    <mat-form-field class="w100" appearance="outline">
-                        <mat-label>Enter Description</mat-label>
-                        <textarea required [(ngModel)]="quizData.description" type="text" name="description" placeholder="Enter Description Here" matInput
-                            rows="5"></textarea>
-                    </mat-form-field>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <!-- max marks -->
-                            <mat-form-field class="w100" appearance="outline">
-                                <mat-label>Maximum Marks</mat-label>
-                                <input required [(ngModel)]="quizData.maxMarks" type="number" name="maxMarks" placeholder="Enter Marks Here" matInput>
-                            </mat-form-field>
-                        </div>
-                        <div class="col-md-6">
-                            <!-- number of questions to be displayed  -->
-                            <mat-form-field class="w100" appearance="outline">
-                                <mat-label>Number Of Questions</mat-label>
-                                <input required [(ngModel)]="quizData.numberOfQuestions" type="number" name="numberOfQuestions"
-                                    placeholder="Enter Number of Questions Here" matInput>
-                            </mat-form-field>
-                        </div>
-                    </div>
-                    <!-- active field -->
-                    <mat-slide-toggle name="active" [(ngModel)]="quizData.active" class="upadd">
-                        Publish Status
-                    </mat-slide-toggle>
-                    <br>
-                    <!-- category select -->
-                    <mat-form-field class="mt20 w100" appearance="outline">
-                        <mat-label>Categories</mat-label>
-                        <mat-select name="category" [(ngModel)]="quizData.category.cid">
-                          @for (c of categories; track c) {
-                            <mat-option [value]="c.cid">{{c.title}}</mat-option>
-                          }
-                        </mat-select>
-                      </mat-form-field>
-                      <div class="container text-center upadd">
-                        <button mat-raised-button color="primary" type="submit">Add</button>
-                      </div>
-                </form>
-            </div>
-        </div>
+<div class="page-wrap form-page">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Exam portal</span>
+      <h1>Create a quiz</h1>
+      <p class="page-subtitle">Set up the details — you can add questions afterwards.</p>
     </div>
-</mat-card>
+    <a class="btn btn-outline" routerLink="/admin/quizzes"><mat-icon>arrow_back</mat-icon> All quizzes</a>
+  </div>
+
+  <div class="panel form-panel">
+    <h2 class="form-section-title"><mat-icon>quiz</mat-icon> Quiz details</h2>
+    <form (ngSubmit)="addQuiz()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Title</mat-label>
+        <input matInput required type="text" name="title" placeholder="e.g. Angular Fundamentals" [(ngModel)]="quizData.title">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput required rows="4" name="description" placeholder="What will this quiz test?" [(ngModel)]="quizData.description"></textarea>
+      </mat-form-field>
+
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Maximum marks</mat-label>
+          <input matInput required type="number" min="1" name="maxMarks" placeholder="e.g. 100" [(ngModel)]="quizData.maxMarks">
+          <mat-icon matPrefix>score</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Number of questions</mat-label>
+          <input matInput required type="number" min="1" name="numberOfQuestions" placeholder="e.g. 10" [(ngModel)]="quizData.numberOfQuestions">
+          <mat-icon matPrefix>help_outline</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="form-toggle-row">
+        <div>
+          <mat-icon>publish</mat-icon>
+          <div>
+            <strong>Publish quiz</strong>
+            <small>Learners can see it as soon as it's live.</small>
+          </div>
+        </div>
+        <mat-slide-toggle name="active" [(ngModel)]="quizData.active" color="primary"></mat-slide-toggle>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Category</mat-label>
+        <mat-select name="category" [(ngModel)]="quizData.category.cid" required>
+          <mat-option *ngFor="let category of categories" [value]="category.cid">{{ category.title }}</mat-option>
+        </mat-select>
+        <mat-icon matPrefix>category</mat-icon>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button class="btn btn-primary btn-lg" type="submit"><mat-icon>add</mat-icon> Create quiz</button>
+        <a class="btn btn-ghost" routerLink="/admin/quizzes">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

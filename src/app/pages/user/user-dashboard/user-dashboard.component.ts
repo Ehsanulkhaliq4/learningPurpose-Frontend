@@ -1,30 +1,24 @@
-import { Component } from '@angular/core';
-import { CategoryService } from '../../../services/category.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { Component, OnInit } from '@angular/core';
+import { profileImageUrl } from '../../../services/image.util';
+import { LoginService } from '../../../services/login.service';
 
 @Component({
   selector: 'app-user-dashboard',
   templateUrl: './user-dashboard.component.html',
   styleUrl: './user-dashboard.component.css'
 })
-export class UserDashboardComponent {
+export class UserDashboardComponent implements OnInit {
+  userName = '';
+  avatarError = false;
 
-  categories:any;
-
-  constructor(private _cat:CategoryService,private _snack:MatSnackBar){}
+  constructor(private login: LoginService) {}
 
   ngOnInit(): void {
-   this._cat.categories().subscribe(
-    (data)=>{
-      this.categories = data;
-      
-    },
-    (error)=>{
-      this._snack.open('Error in Loading Categories from Server','',{
-        duration:3000
-      })
-    }
-   )
+    const user = this.login.getUser();
+    this.userName = user?.firstName || user?.username || 'Learner';
   }
 
+  get avatarUrl(): string {
+    return profileImageUrl(this.login.getUser()?.profile);
+  }
 }

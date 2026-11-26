@@ -1,62 +1,23 @@
-.file-upload-container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 20px;
+.blog-form-page { max-width: 820px; }
+.section-spaced { margin-top: 28px; }
+
+.blog-upload {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 1.5px dashed #c7d2fe;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fafbff;
+  transition: border-color .2s ease, background .2s ease;
 }
-.file-upload-label{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 24px;
-    background-color: #3f51b5;
-    color: white;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-}
-/* .center-card{
-    max-width: 600px;
-    margin: auto;
-    margin-top: 10px;
-    padding: 30px;
-  } */
-  mat-form-field{
-    width: 100%;
-  }
-  .file-upload-container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-  .file-upload-label{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 24px;
-    background-color: #3f51b5;
-    color: white;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-  }
-  .image-preview{
-    display: flex;
-    justify-content: center;
-    margin-top: 16px;
-  }
-  .circle-image{
-    width: 250px;
-    height: 200px;
-    border-radius: 10%;
-    overflow: hidden;
-    position: relative;
-    background-color: lightgray;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  }
-  .preview-image{
-    width: 100%;
-    width: 100%;
-    object-fit: fill;
-  }
+.blog-upload:hover { border-color: var(--primary); background: var(--primary-soft); }
+.blog-upload.has-image { border-style: solid; }
+.blog-upload img { width: 100%; height: 100%; object-fit: cover; }
+.upload-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); }
+.upload-placeholder .mat-icon { font-size: 32px; width: 32px; height: 32px; color: var(--primary); }
+.upload-placeholder strong { font-size: 13px; color: var(--ink-soft); }
+.upload-placeholder span { font-size: 11px; }
+.blog-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }

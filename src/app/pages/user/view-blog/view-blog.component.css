@@ -1,29 +1,43 @@
-.card-container{
-    margin: 16px;
-    max-width: 100%;
-    padding-bottom: 30px;
-}
-mat-card{
-    padding: 10px;
-}
-.example-header-image{
-    background-image: url(/assets/blogger.png);
-    background-size:cover;
-}
-mat-card-footer{
-    margin-left: 20px;
-}
-mat-card-content{
-    margin-left: 10px;
-}
-.img{
-    object-fit: cover;
-    max-width: fit-content;
-    align-items: center;
-}
-.comment-card{
-    margin-top: 20px;
-}
-mat-form-field{
-    width: 100%;
+.post-page { max-width: 860px; margin: 0 auto; }
+
+.back-link { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; margin-bottom: 22px; }
+.back-link .mat-icon { font-size: 17px; width: 17px; height: 17px; }
+
+.post-article { overflow: hidden; }
+.post-cover { height: 320px; overflow: hidden; background: var(--line-soft); }
+.post-cover img { width: 100%; height: 100%; object-fit: cover; }
+.post-body { padding: 32px; }
+.post-body h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 14px 0 18px; }
+
+.post-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 22px; margin-bottom: 24px; border-bottom: 1px solid var(--line-soft); }
+.post-meta > span:nth-child(2) { display: flex; flex-direction: column; }
+.post-meta strong { font-size: 13px; }
+.post-meta small { font-size: 11px; color: var(--muted); }
+.post-meta .badge .mat-icon { font-size: 14px; width: 14px; height: 14px; }
+.post-meta .btn { margin-left: auto; }
+.post-meta .mat-icon { font-size: 15px; width: 15px; height: 15px; }
+
+.post-content { font-size: 15px; line-height: 1.85; color: var(--ink-soft); white-space: pre-line; }
+
+.comment-panel { margin-top: 22px; padding: 28px 32px 32px; }
+.comment-panel h2 { display: flex; align-items: center; gap: 9px; font-size: 18px; margin-bottom: 20px; }
+.comment-panel h2 .mat-icon { font-size: 21px; width: 21px; height: 21px; color: var(--primary); }
+.comment-panel form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.comment-panel form mat-form-field:first-child { flex: 1 1 100%; }
+.comment-panel form mat-form-field:nth-child(2) { flex: 1 1 240px; }
+.comment-panel form .btn { margin-top: 4px; }
+.comment-panel form .mat-icon { font-size: 17px; width: 17px; height: 17px; }
+
+.comments-section { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line-soft); }
+.comments-section h3 { font-size: 14px; margin: 0 0 16px; }
+.comment { display: flex; gap: 12px; padding: 14px; border-radius: 12px; background: #fafbff; margin-bottom: 10px; }
+.comment > div { min-width: 0; }
+.comment strong { display: block; font-size: 13px; }
+.comment small { display: block; font-size: 10px; color: var(--muted-light); margin: 2px 0 8px; }
+.comment p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-soft); white-space: pre-line; }
+
+@media (max-width: 640px) {
+  .post-cover { height: 220px; }
+  .post-body, .comment-panel { padding: 22px 18px; }
+  .post-meta .btn { margin-left: 0; }
 }

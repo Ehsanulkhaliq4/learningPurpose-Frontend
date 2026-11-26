@@ -1,3 +1,9 @@
-.mat-mdc-list-item-icon {
-    color: rgba(0, 0, 0, 0.54);
-  }
+.category-row { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--line-soft); }
+.category-row.last { border-bottom: 0; }
+.category-row h3 { font-size: 15px; margin: 0 0 3px; }
+.category-row p { font-size: 13px; margin: 0; }
+.category-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.category-icon { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary-dark); }
+.icon-btn.danger:hover { color: var(--danger); border-color: #fecaca; background: var(--danger-soft); }
+.icon-btn:disabled { opacity: .6; cursor: default; }
+.category-icon .mat-icon { font-size: 20px; width: 20px; height: 20px; }
